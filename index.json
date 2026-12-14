@@ -1712,8 +1712,8 @@
     "official": "https://zips.z.cash/zip-0273",
     "updatedAt": "2026-12-12T19:47:58Z",
     "summary": "This ZIP proposes a post-quantum transparent output that is spent with a hash-based signature in place of ECDSA. It specifies how the Bonsai signature scheme 3 is integrated into the Zcash protocol.",
-    "words": 9160,
-    "digest": "59322ead4b19fcad617f9c579ba182c1e15381a884d2c6803da12865fdfc3daf"
+    "words": 9228,
+    "digest": "9bd9f7cbdc6e8618cef8266e8536f070ee291c178aecfa1ef6f99ac4e9af20dd"
   },
   {
     "id": "zip-0274",
@@ -1734,10 +1734,10 @@
     "format": "md",
     "source": "https://github.com/zcash/zips/blob/main/zips/zip-0274.md",
     "official": "https://zips.z.cash/zip-0274",
-    "updatedAt": "2026-12-09T21:58:46Z",
+    "updatedAt": "2026-12-10T01:23:23Z",
     "summary": "This ZIP proposes Bonsai, a stateless hash-based signature scheme derived from SPHINCS+, for authorizing spends of Zcash transparent outputs once ECDSA can no longer be trusted. A public key is 40 bytes and a signature is 7,812 bytes. A…",
-    "words": 12557,
-    "digest": "5a75c81eade1c9c4b911debcbb70f113f081b634a33ef0dc79bf7cdc7fd92560"
+    "words": 13560,
+    "digest": "1748672d038a5dc709cdd00f920ec77019d03a7b907d3b11036825dc7ad4102a"
   },
   {
     "id": "zip-0280",
@@ -1757,10 +1757,10 @@
     "format": "md",
     "source": "https://github.com/zcash/zips/blob/main/zips/zip-0280.md",
     "official": "https://zips.z.cash/zip-0280",
-    "updatedAt": "2026-12-11T00:04:21Z",
+    "updatedAt": "2026-12-13T17:27:24Z",
     "summary": "This ZIP specifies the deployment of the NU8 network upgrade.",
-    "words": 758,
-    "digest": "40b81b0978a04f3d0b7e0cb5ad27403587ef76d7d6de4ca4f07ef6c39c26906f"
+    "words": 751,
+    "digest": "f4b17def6483d8ccb8f005e3bbc9043afe845779c1084ffacf8ead69957d5310"
   },
   {
     "id": "zip-0300",
@@ -3576,6 +3576,48 @@
     "digest": "c2e6bfd5cbc8fab4c7edbeb380abd9420eb1b1051e621434df526632f9db7d02"
   },
   {
+    "id": "pr-1573-zip-0273",
+    "number": 273,
+    "title": "Post-Quantum Transparent Protocol",
+    "status": "Draft",
+    "statusDetail": null,
+    "category": "Consensus / Wallet",
+    "owners": [
+      "Dev Ojha",
+      "Roman Akhtariev",
+      "Adam Tucker",
+      "Evan Forbes"
+    ],
+    "created": "2026-12-05",
+    "license": "MIT",
+    "discussionsTo": null,
+    "pullRequest": "https://github.com/zcash/zips/pull/1518",
+    "kind": "proposal",
+    "format": "md",
+    "source": "https://github.com/zcash/zips/blob/d1f9fc3a3098995f9f7e87f077f08a6dc7da8055/zips/zip-0273.md",
+    "official": "https://github.com/zcash/zips/pull/1573",
+    "updatedAt": "2026-12-14T13:07:30Z",
+    "summary": "This ZIP proposes a post-quantum transparent output that is spent with a hash-based signature in place of ECDSA. It specifies how the Bonsai signature scheme 3 is integrated into the Zcash protocol.",
+    "words": 9332,
+    "digest": "d119e78457aaf24d46c83b9a015cfa6254b9b017ee61c29e49e959558beda46d",
+    "base": "zip-0273",
+    "pull": {
+      "number": 1573,
+      "title": "ZIP 273: Add signing test vectors under the `ZcashT` context",
+      "author": "ChinmayGopal931",
+      "draft": false,
+      "url": "https://github.com/zcash/zips/pull/1573",
+      "headSha": "d1f9fc3a3098995f9f7e87f077f08a6dc7da8055",
+      "createdAt": "2026-12-13T21:57:44Z",
+      "updatedAt": "2026-12-14T13:07:30Z",
+      "change": "update",
+      "file": "zip-0273.md",
+      "files": [
+        "zip-0273.md"
+      ]
+    }
+  },
+  {
     "id": "pr-1572-zip-0048",
     "number": 48,
     "title": "Transparent Multisig Wallets",
@@ -3614,45 +3656,6 @@
       "file": "zip-0048.md",
       "files": [
         "zip-0048.md"
-      ]
-    }
-  },
-  {
-    "id": "pr-1569-zip-0280",
-    "number": 280,
-    "title": "Deployment of the NU8 Network Upgrade",
-    "status": "Draft",
-    "statusDetail": null,
-    "category": "Consensus / Network",
-    "owners": [
-      "Jack Grigg"
-    ],
-    "created": "2026-12-04",
-    "license": "MIT",
-    "discussionsTo": null,
-    "pullRequest": null,
-    "kind": "proposal",
-    "format": "md",
-    "source": "https://github.com/zcash/zips/blob/770ef5430d617ad78e7fca80e83a396a0445bc5f/zips/zip-0280.md",
-    "official": "https://github.com/zcash/zips/pull/1569",
-    "updatedAt": "2026-12-13T21:44:32Z",
-    "summary": "This ZIP specifies the deployment of the NU8 network upgrade.",
-    "words": 751,
-    "digest": "f4b17def6483d8ccb8f005e3bbc9043afe845779c1084ffacf8ead69957d5310",
-    "base": "zip-0280",
-    "pull": {
-      "number": 1569,
-      "title": "ZIP 280: Set the NU8 Mainnet activation height",
-      "author": "czarcas7ic",
-      "draft": false,
-      "url": "https://github.com/zcash/zips/pull/1569",
-      "headSha": "770ef5430d617ad78e7fca80e83a396a0445bc5f",
-      "createdAt": "2026-12-13T17:30:25Z",
-      "updatedAt": "2026-12-13T21:44:32Z",
-      "change": "update",
-      "file": "zip-0280.md",
-      "files": [
-        "zip-0280.md"
       ]
     }
   },
@@ -3902,90 +3905,6 @@
       "file": "draft-alchemydc-emergency-shielded-pool-freeze.md",
       "files": [
         "draft-alchemydc-emergency-shielded-pool-freeze.md"
-      ]
-    }
-  },
-  {
-    "id": "pr-1537-zip-0273",
-    "number": 273,
-    "title": "Post-Quantum Transparent Protocol",
-    "status": "Draft",
-    "statusDetail": null,
-    "category": "Consensus / Wallet",
-    "owners": [
-      "Dev Ojha",
-      "Roman Akhtariev",
-      "Adam Tucker",
-      "Evan Forbes"
-    ],
-    "created": "2026-12-05",
-    "license": "MIT",
-    "discussionsTo": null,
-    "pullRequest": "https://github.com/zcash/zips/pull/1518",
-    "kind": "proposal",
-    "format": "md",
-    "source": "https://github.com/zcash/zips/blob/ee5b5a92cc924b8e894b58f092490d40751275b9/zips/zip-0273.md",
-    "official": "https://github.com/zcash/zips/pull/1537",
-    "updatedAt": "2026-12-13T19:37:54Z",
-    "summary": "This ZIP proposes a post-quantum transparent output that is spent with a hash-based signature in place of ECDSA. It specifies how the Bonsai signature scheme 3 is integrated into the Zcash protocol.",
-    "words": 9228,
-    "digest": "9bd9f7cbdc6e8618cef8266e8536f070ee291c178aecfa1ef6f99ac4e9af20dd",
-    "base": "zip-0273",
-    "pull": {
-      "number": 1537,
-      "title": "ZIP 274: address review findings from #1533",
-      "author": "ValarDragon",
-      "draft": false,
-      "url": "https://github.com/zcash/zips/pull/1537",
-      "headSha": "ee5b5a92cc924b8e894b58f092490d40751275b9",
-      "createdAt": "2026-12-09T22:41:48Z",
-      "updatedAt": "2026-12-13T19:37:54Z",
-      "change": "update",
-      "file": "zip-0273.md",
-      "files": [
-        "zip-0273.md",
-        "zip-0274.md"
-      ]
-    }
-  },
-  {
-    "id": "pr-1537-zip-0274",
-    "number": 274,
-    "title": "Bonsai: A Post-Quantum Transparent Signature Scheme",
-    "status": "Draft",
-    "statusDetail": null,
-    "category": "Consensus / Wallet",
-    "owners": [
-      "Dev Ojha",
-      "Roman Akhtariev"
-    ],
-    "created": "2026-12-07",
-    "license": "MIT",
-    "discussionsTo": null,
-    "pullRequest": "https://github.com/zcash/zips/pull/1520",
-    "kind": "proposal",
-    "format": "md",
-    "source": "https://github.com/zcash/zips/blob/ee5b5a92cc924b8e894b58f092490d40751275b9/zips/zip-0274.md",
-    "official": "https://github.com/zcash/zips/pull/1537",
-    "updatedAt": "2026-12-13T19:37:54Z",
-    "summary": "This ZIP proposes Bonsai, a stateless hash-based signature scheme derived from SPHINCS+, for authorizing spends of Zcash transparent outputs once ECDSA can no longer be trusted. A public key is 40 bytes and a signature is 7,812 bytes. A…",
-    "words": 13560,
-    "digest": "1748672d038a5dc709cdd00f920ec77019d03a7b907d3b11036825dc7ad4102a",
-    "base": "zip-0274",
-    "pull": {
-      "number": 1537,
-      "title": "ZIP 274: address review findings from #1533",
-      "author": "ValarDragon",
-      "draft": false,
-      "url": "https://github.com/zcash/zips/pull/1537",
-      "headSha": "ee5b5a92cc924b8e894b58f092490d40751275b9",
-      "createdAt": "2026-12-09T22:41:48Z",
-      "updatedAt": "2026-12-13T19:37:54Z",
-      "change": "update",
-      "file": "zip-0274.md",
-      "files": [
-        "zip-0273.md",
-        "zip-0274.md"
       ]
     }
   },
