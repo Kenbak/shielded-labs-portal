@@ -7,7 +7,7 @@ describe('Ways to take part in the Crosslink feature net', () => {
   it('names each way once and opens the page that explains it', () => {
     const rows = crosslinkTakePart('v21');
     expect(rows.map(row => [row.id, row.href])).toEqual([
-      ['test', '?view=projects&project=crosslink&section=participate'],
+      ['test', '?view=projects&project=crosslink&section=participate&record=test'],
       ['operate', '?view=projects&project=crosslink&section=participate&record=operate'],
       ['tools', '?view=projects&project=crosslink&section=participate&record=tools'],
       ['forum', FORUM],
