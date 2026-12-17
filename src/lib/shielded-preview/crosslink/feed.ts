@@ -3,6 +3,7 @@ import { history } from '../crosslink-guide/history';
 import { earlierSetupVideos, milestoneVideos, workshops } from '../crosslink-guide/workshops';
 import { editorialCatalog, editorialHref } from '../editorial/library';
 import { crosslinkRoadmap } from './roadmap';
+import type { CrosslinkRelease } from '../types';
 
 export const feedKinds = ['Post', 'Video', 'Release', 'Milestone'] as const;
 export type FeedKind = typeof feedKinds[number];
@@ -19,9 +20,10 @@ const isoDay = (value: string) => {
 /**
  * Everything dated the portal holds about Crosslink, in one list, newest first. Nothing is typed here:
  * posts come from the imported catalog, videos from the workshop records, releases from the guide's
- * timeline entries that cite release notes, and milestones from crosslink/roadmap.json.
+ * timeline entries that cite release notes, and milestones from crosslink/roadmap.json. `latest` is the
+ * release GitHub reports: it joins the list by its tag until the timeline has an entry that describes it.
  */
-export function crosslinkFeed(): FeedItem[] {
+export function crosslinkFeed(latest?: Pick<CrosslinkRelease, 'tag' | 'publishedAt' | 'url'>): FeedItem[] {
   const roadmap = editorialCatalog.find(entry => entry.id === crosslinkRoadmap.documentId);
   const posts: FeedItem[] = editorialCatalog.filter(entry => entry.view === 'blog' && entry.projects.includes('crosslink'))
     .map(entry => ({ id: `post:${entry.id}`, date: entry.publishedAt.slice(0, 10), kind: 'Post', title: entry.title, href: editorialHref(entry) }));
@@ -33,5 +35,7 @@ export function crosslinkFeed(): FeedItem[] {
     .map(event => ({ id: `release:${event.source.slice(releaseNotes.length)}`, date: isoDay(event.date), kind: 'Release', title: event.title, href: event.source }));
   const milestones: FeedItem[] = crosslinkRoadmap.milestones
     .map(milestone => ({ id: `milestone:${milestone.anchor}`, date: milestone.date, kind: 'Milestone', title: `${milestone.step} · ${milestone.title}`, href: roadmap ? `${editorialHref(roadmap)}#${milestone.anchor}` : crosslinkRoadmap.source }));
-  return [...releases, ...posts, ...videos, ...milestones].sort((a, b) => b.date.localeCompare(a.date));
+  const unlisted: FeedItem[] = latest && !releases.some(item => item.id === `release:${latest.tag}`)
+    ? [{ id: `release:${latest.tag}`, date: latest.publishedAt.slice(0, 10), kind: 'Release', title: `${latest.tag} released`, href: latest.url }] : [];
+  return [...unlisted, ...releases, ...posts, ...videos, ...milestones].sort((a, b) => b.date.localeCompare(a.date));
 }

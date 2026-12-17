@@ -9,7 +9,7 @@ import { projectPublications, projectCopyReviewedAt, publicationQuote, type Publ
 import { editorialCatalog, editorialHref, opensInPortal, sourceOpensInPortal } from '@/lib/shielded-preview/editorial/library';
 import type { EditorialEntry } from '@/lib/shielded-preview/editorial/types';
 import { projectHref, type ProjectSection } from '@/lib/shielded-preview/project-navigation';
-import { crosslinkFeed, feedKinds, type FeedKind } from '@/lib/shielded-preview/crosslink/feed';
+import { crosslinkFeed, feedKinds, type FeedItem, type FeedKind } from '@/lib/shielded-preview/crosslink/feed';
 import { crosslinkStatus } from '@/lib/shielded-preview/crosslink/status';
 import { crosslinkElsewhere } from '@/lib/shielded-preview/crosslink/elsewhere';
 import { projectZips } from '@/lib/shielded-preview/project-summary';
@@ -70,20 +70,31 @@ const resourceHints: Record<string, string> = {
   FAQ: 'Answers to common questions', Simulator: 'Explore the assumptions', Roadmap: 'Follow the planned work', 'Technical reference': 'Explore implementation details',
 };
 const FEED_PAGE = 10;
+const RECENT = 4;
 const feedLabels: Record<FeedKind, string> = { Post: 'Posts', Video: 'Videos', Release: 'Releases', Milestone: 'Milestones' };
+function FeedRows({ items, onFollow }: { items: FeedItem[]; onFollow: (href: string) => void }) {
+  return <ul className={s.publicationRecords}>{items.map(item => <li key={item.id}><EditorialLink href={item.href} onFollow={onFollow}>
+    <span><small>{item.kind} · <DateStamp date={item.date}/></small><strong>{item.title}</strong></span><Arrow external={!opensInPortal(item.href)}/>
+  </EditorialLink></li>)}</ul>;
+}
+/** What changed last in Crosslink, on its first tab: the newest rows of the same feed, which the Progress tab holds whole. */
+function CrosslinkRecent({ project, release, onSection, onFollow }: { project: Project; release: PortalData['crosslinkRelease']; onSection: (section: ProjectSection) => void; onFollow: (href: string) => void }) {
+  return <section className={`${s.card} ${s.feedCard}`} id="project-recent" aria-labelledby="project-recent-heading">
+    <div className={s.sectionHeading}><h2 id="project-recent-heading">Recent developments</h2><SectionLink project={project} section="progress" onSection={onSection} className={s.textLink}>All updates<Arrow/></SectionLink></div>
+    <FeedRows items={crosslinkFeed(release).slice(0, RECENT)} onFollow={onFollow}/>
+  </section>;
+}
 /** Everything dated about Crosslink in one list: newest first, ten at a time, filtered by kind. */
-function CrosslinkFeed({ onFollow }: { onFollow: (href: string) => void }) {
+function CrosslinkFeed({ release, onFollow }: { release: PortalData['crosslinkRelease']; onFollow: (href: string) => void }) {
   const [kind, setKind] = useState<FeedKind | 'all'>('all');
   const [whole, setWhole] = useState(false);
-  const feed = crosslinkFeed();
+  const feed = crosslinkFeed(release);
   const rows = feed.filter(item => kind === 'all' || item.kind === kind);
   const items = [{ id: 'all', label: 'All', count: feed.length }, ...feedKinds.map(id => ({ id, label: feedLabels[id], count: feed.filter(item => item.kind === id).length }))];
   return <section className={`${s.card} ${s.feedCard}`} id="project-updates" aria-labelledby="project-updates-heading">
     <div className={s.sectionHeading}><h2 id="project-updates-heading">Updates</h2></div>
     <SectionMenu secondary label="Filter updates by kind" value={kind} onChange={next => { setKind(next as FeedKind | 'all'); setWhole(false); }} items={items}/>
-    <ul className={s.publicationRecords}>{(whole ? rows : rows.slice(0, FEED_PAGE)).map(item => <li key={item.id}><EditorialLink href={item.href} onFollow={onFollow}>
-      <span><small>{item.kind} · <DateStamp date={item.date}/></small><strong>{item.title}</strong></span><Arrow external={!opensInPortal(item.href)}/>
-    </EditorialLink></li>)}</ul>
+    <FeedRows items={whole ? rows : rows.slice(0, FEED_PAGE)} onFollow={onFollow}/>
     {!whole && rows.length > FEED_PAGE && <button type="button" className={s.feedMore} onClick={() => setWhole(true)}>Show all {rows.length}</button>}
   </section>;
 }
@@ -238,7 +249,7 @@ export default function ProjectDetail({ project, section, record, data, glyph, o
             {project.id === 'crosslink' && <SectionLink project={project} section="participate" onSection={onSection} className={s.cardAction}>Test guide & community tools<Arrow/></SectionLink>}
             {allResources.length > 1 && <SectionLink project={project} section="resources" onSection={onSection} className={s.cardAction}>Research & guides<Arrow/></SectionLink>}
           </aside>
-          {latest && <EditorialLink href={editorialHref(latest)} onFollow={onFollow} className={s.latestUpdate}><span className={s.updateLabel}>Latest project update<small><DateStamp date={latest.publishedAt}/></small></span><strong>{latest.title}</strong><Arrow/></EditorialLink>}
+          {project.id === 'crosslink' ? <CrosslinkRecent project={project} release={data.crosslinkRelease} onSection={onSection} onFollow={onFollow}/> : latest && <EditorialLink href={editorialHref(latest)} onFollow={onFollow} className={s.latestUpdate}><span className={s.updateLabel}>Latest project update<small><DateStamp date={latest.publishedAt}/></small></span><strong>{latest.title}</strong><Arrow/></EditorialLink>}
         </div>
         {project.id === 'crosslink' && <CrosslinkStatus onFollow={onFollow}/>}
         {zips && <section className={`${s.card} ${s.zipCard}`} id="project-zips" aria-labelledby="project-zips-heading">
@@ -268,7 +279,7 @@ export default function ProjectDetail({ project, section, record, data, glyph, o
           </EditorialLink></li>)}</ul>
         </section>
         <aside className={`${s.card} ${s.nextCard}`}><h2>Published next step</h2><PublishedCopy excerpt={publication.next} project={project} field="next" onFollow={onFollow}/></aside>
-        {project.id === 'crosslink' && <CrosslinkFeed onFollow={onFollow}/>}
+        {project.id === 'crosslink' && <CrosslinkFeed release={data.crosslinkRelease} onFollow={onFollow}/>}
       </div>}
 
       {active === 'resources' && (record ? document ? <ProjectDocument key={document.id} entry={document} onFollow={onFollow}/> : <div className={s.empty}><h2 id="project-panel-heading" ref={panelHeading} tabIndex={-1}>Document not found</h2><SectionLink project={project} section="resources" onSection={onSection} className={s.textLink}>Back to research & guides<Arrow/></SectionLink></div> : <div className={s.resourcesGrid} id="project-resources">
