@@ -16,6 +16,7 @@ import s from './crosslink-participate.module.css';
 
 type Follow = (href: string) => void;
 type Progress = { done: number[]; path: GuidePath };
+const guidePath = (view: string | null) => participationPaths.find(item => item.id === view)?.id;
 const PROGRESS_KEY = 'crosslink-guide-progress';
 function readProgress(): Progress {
   try {
@@ -93,17 +94,26 @@ function VideoList({ items, onFollow }: { items: ChannelVideo[]; onFollow: Follo
 }
 
 export default function CrosslinkParticipate({ project, view, headingRef, onFollow, onRecord, release }: { project: Project; view: string | null; headingRef: Ref<HTMLHeadingElement>; onFollow: Follow; release?: CrosslinkRelease; onRecord?: (record?: string) => void }) {
-  const [path, setPath] = useState<GuidePath>('test');
+  const [path, setPath] = useState<GuidePath>(guidePath(view) ?? 'test');
+  const [shownView, setShownView] = useState(view);
   const [done, setDone] = useState<number[]>([]);
   const [open, setOpen] = useState<number | null>(0);
   const [category, setCategory] = useState<ToolCategory>('All');
   const [communityView, setCommunityView] = useState<'tools' | 'issues'>('tools');
   const [foundTool, setFoundTool] = useState<string | null>(null);
   const restored = useRef(false);
+  // An address can name a path of the guide; following such a link while the tab is open moves to it.
+  if (view !== shownView) {
+    setShownView(view);
+    const named = guidePath(view);
+    if (named) setPath(named);
+  }
   const content = useRef<HTMLDivElement>(null);
   const active = view === 'tools' || view === 'incentives' || view === 'videos' ? view : 'guide';
   // Tabs change in place, so the reader stays where the menu is and focus stays on the tab.
   const show = (next: string) => { if (next !== active) onRecord?.(next === 'guide' ? undefined : next); };
+  // Once the reader picks a path by hand, the address stops naming another one.
+  const choosePath = (next: GuidePath) => { setPath(next); if (guidePath(view)) onRecord?.(undefined); };
   const moveToTabs = () => requestAnimationFrame(() => {
     content.current?.scrollIntoView({ block: 'start' });
     content.current?.querySelector<HTMLElement>('nav button[aria-current]')?.focus({ preventScroll: true });
@@ -114,7 +124,8 @@ export default function CrosslinkParticipate({ project, view, headingRef, onFoll
     const start = setTimeout(() => {
       const saved = readProgress();
       setDone(saved.done);
-      setPath(saved.path);
+      // A path named by the address wins over the one left from earlier in the visit.
+      if (!guidePath(new URLSearchParams(location.search).get('record'))) setPath(saved.path);
       restored.current = true;
     }, 0);
     return () => clearTimeout(start);
@@ -153,7 +164,7 @@ export default function CrosslinkParticipate({ project, view, headingRef, onFoll
         <p>Testing guide, community tools and incentive updates for a proposed consensus upgrade. Feature-net progress is not a mainnet activation.</p>
         <div className={s.heroActions}>
           <Source href={current.url} onFollow={onFollow} className={s.primary}>Download {current.tag}</Source>
-          <button type="button" className={s.secondary} onClick={() => { setPath('test'); show('guide'); moveToTabs(); }}>Testing guide<Arrow/></button>
+          <button type="button" className={s.secondary} onClick={() => { choosePath('test'); show('guide'); moveToTabs(); }}>Testing guide<Arrow/></button>
           <Source href={`${FORUM}/39`} onFollow={onFollow} className={s.secondary}>Program rules</Source>
         </div>
         {current.tag !== releaseTag && <p className={s.note}>The guide was reviewed against {releaseTag}. The current release is {current.tag}; check its notes for changes.</p>}
@@ -171,7 +182,7 @@ export default function CrosslinkParticipate({ project, view, headingRef, onFoll
 
       {active === 'guide' && <>
         <p className={s.note}>Guide curated by OpenZcash · Instructions linked below.{instructionsTag !== releaseTag && ` Step-by-step instructions were last published in the ${instructionsTag} release notes; later notes list changes only.`}</p>
-        <SectionMenu secondary label="Choose how to contribute" value={path} onChange={next => setPath(next as GuidePath)} items={participationPaths}/>
+        <SectionMenu secondary label="Choose how to contribute" value={path} onChange={next => choosePath(next as GuidePath)} items={participationPaths}/>
         <div className={s.guideGrid}>
           <section className={s.card}>
             {path === 'test' && <Checklist done={done} setDone={setDone} open={open} setOpen={setOpen} onFollow={onFollow}/>}

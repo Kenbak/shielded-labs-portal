@@ -11,6 +11,7 @@ import type { EditorialEntry } from '@/lib/shielded-preview/editorial/types';
 import { projectHref, type ProjectSection } from '@/lib/shielded-preview/project-navigation';
 import { crosslinkFeed, feedKinds, type FeedItem, type FeedKind } from '@/lib/shielded-preview/crosslink/feed';
 import { crosslinkStatus } from '@/lib/shielded-preview/crosslink/status';
+import { crosslinkTakePart } from '@/lib/shielded-preview/crosslink/take-part';
 import { crosslinkElsewhere } from '@/lib/shielded-preview/crosslink/elsewhere';
 import { projectZips } from '@/lib/shielded-preview/project-summary';
 import { EditorialLink, ProjectDocument } from './editorial';
@@ -76,6 +77,15 @@ function FeedRows({ items, onFollow }: { items: FeedItem[]; onFollow: (href: str
   return <ul className={s.publicationRecords}>{items.map(item => <li key={item.id}><EditorialLink href={item.href} onFollow={onFollow}>
     <span><small>{item.kind} · <DateStamp date={item.date}/></small><strong>{item.title}</strong></span><Arrow external={!opensInPortal(item.href)}/>
   </EditorialLink></li>)}</ul>;
+}
+/** How a reader can take part in the feature net, side by side, each way opening the page that explains it. */
+function CrosslinkTakePart({ release, onFollow }: { release: PortalData['crosslinkRelease']; onFollow: (href: string) => void }) {
+  return <section className={`${s.card} ${s.feedCard}`} id="project-take-part" aria-labelledby="project-take-part-heading">
+    <div className={s.sectionHeading}><h2 id="project-take-part-heading">Ways to take part</h2></div>
+    <ul className={s.takePart}>{crosslinkTakePart(release?.tag).map(row => <li key={row.id}><EditorialLink href={row.href} onFollow={onFollow}>
+      <span><strong>{row.title}</strong><small>{row.detail}</small></span><Arrow external={!opensInPortal(row.href)}/>
+    </EditorialLink></li>)}</ul>
+  </section>;
 }
 /** What changed last in Crosslink, on its first tab: the newest rows of the same feed, which the Progress tab holds whole. */
 function CrosslinkRecent({ project, release, onSection, onFollow }: { project: Project; release: PortalData['crosslinkRelease']; onSection: (section: ProjectSection) => void; onFollow: (href: string) => void }) {
@@ -246,9 +256,9 @@ export default function ProjectDetail({ project, section, record, data, glyph, o
               {zips && <a href="#project-zips" className={s.resourceLink}><span className={s.resourceIcon}><SectionIcon kind="resources"/></span><span className={s.resourceCopy}><small>Read the proposed specification</small><strong>ZIP drafts</strong></span><Arrow/></a>}
               <SectionLink project={project} section="development" onSection={onSection} className={s.resourceLink}><span className={s.resourceIcon}><SectionIcon kind="development"/></span><span className={s.resourceCopy}><small>Follow the code</small><strong>Development</strong></span><Arrow/></SectionLink>
             </div>}
-            {project.id === 'crosslink' && <SectionLink project={project} section="participate" onSection={onSection} className={s.cardAction}>Test guide & community tools<Arrow/></SectionLink>}
             {allResources.length > 1 && <SectionLink project={project} section="resources" onSection={onSection} className={s.cardAction}>Research & guides<Arrow/></SectionLink>}
           </aside>
+          {project.id === 'crosslink' && <CrosslinkTakePart release={data.crosslinkRelease} onFollow={onFollow}/>}
           {project.id === 'crosslink' ? <CrosslinkRecent project={project} release={data.crosslinkRelease} onSection={onSection} onFollow={onFollow}/> : latest && <EditorialLink href={editorialHref(latest)} onFollow={onFollow} className={s.latestUpdate}><span className={s.updateLabel}>Latest project update<small><DateStamp date={latest.publishedAt}/></small></span><strong>{latest.title}</strong><Arrow/></EditorialLink>}
         </div>
         {project.id === 'crosslink' && <CrosslinkStatus onFollow={onFollow}/>}
