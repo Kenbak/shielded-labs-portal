@@ -20,12 +20,12 @@ describe('Crosslink dated feed', () => {
     expect(count('Milestone')).toBe(crosslinkRoadmap.milestones.length);
     expect(count('Post')).toBe(editorialCatalog.filter(entry => entry.view === 'blog' && entry.projects.includes('crosslink')).length);
     expect(count('Video')).toBe(crosslinkVideoCount);
-    expect(feed.filter(item => item.kind === 'Release').map(item => item.title.slice(0, 3))).toEqual(['v21', 'v20', 'v19', 'v18', 'v17', 'v16', 'v15']);
+    expect(feed.filter(item => item.kind === 'Release').map(item => item.title.slice(0, 3))).toEqual(['v22', 'v21', 'v20', 'v19', 'v18', 'v17', 'v16', 'v15']);
     expect(feed.length).toBe(count('Post') + count('Video') + count('Release') + count('Milestone'));
   });
 
   it('opens with the latest release and dates it as its source does', () => {
-    expect(feed[0]).toEqual({ id: 'release:v21', date: '2026-12-08', kind: 'Release', title: 'v21 · traffic caps and withdrawal dates', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v21' });
+    expect(feed[0]).toEqual({ id: 'release:v22', date: '2026-12-17', kind: 'Release', title: 'v22 · built-in miner off by default', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22' });
     expect(feed.find(item => item.id === 'release:v15')?.date).toBe('2026-10-13');
   });
 
@@ -34,7 +34,7 @@ describe('Crosslink dated feed', () => {
     const ahead = crosslinkFeed(release('v99', '2027-01-05T10:00:00.000Z'));
     expect(ahead).toHaveLength(feed.length + 1);
     expect(ahead[0]).toEqual({ id: 'release:v99', date: '2027-01-05', kind: 'Release', title: 'v99 released', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v99' });
-    expect(crosslinkFeed(release('v21', '2026-12-08T23:24:09.000Z'))).toEqual(feed);
+    expect(crosslinkFeed(release('v22', '2026-12-17T05:45:32.000Z'))).toEqual(feed);
   });
 
   it('links a milestone to its heading in the roadmap and a post to its page in the portal', () => {

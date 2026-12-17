@@ -1,15 +1,15 @@
 const forum = "https://forum.zcashcommunity.com/t/crosslink-incentivized-feature-net/55210";
 
 // Date of the last check of every curated link, shown in the guide's footer.
-export const sourcesChecked = "16 Dec 2026";
+export const sourcesChecked = "17 Dec 2026";
 // Release the guide was last reviewed against. Downloads and the network tile
 // follow the latest release GitHub reports (provider.ts); when it moves past
 // this one, the guide says so until the steps are reviewed.
-export const releaseTag = "v21";
-export const releaseDate = "8 Dec 2026";
+export const releaseTag = "v22";
+export const releaseDate = "17 Dec 2026";
 export const releaseNotes = `https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/${releaseTag}`;
 // Last release whose notes carry the step-by-step instructions (install, mining,
-// staking, finalizer setup, unstaking). The v18 to v21 notes list changes only.
+// staking, finalizer setup, unstaking). The v18 to v22 notes list changes only.
 // Typed as text so the page can compare it with `releaseTag` when both are equal again.
 export const instructionsTag: string = "v17";
 export const instructionsNotes = `https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/${instructionsTag}`;
@@ -45,4 +45,5 @@ export const history = [
   { date: "24 Nov 2026", title: "v19 · withdrawals wait for finality", detail: "Version 19 keeps the data directory and talks to v18 nodes. From block 213,000, a bond can be withdrawn only once the block that unstaked it is final, and the withdrawal must still come in a later staking period than the unstake. The notes say this rule may change in a later release. Version 18 stops at block 212,568, about 30 November UTC; Version 19 warns from block 212,822 and stops at block 237,014, about 8 December UTC.", source: "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v19", kind: "Network" },
   { date: "2 Dec 2026", title: "v20 · seed moves out of the chain cache", detail: "Version 20 keeps the data directory and talks to v19 nodes, with no network upgrade. It stores the seed, which holds the wallet and finalizer keys, apart from the chain data, and does not start until migrate-seed has run once. The notes ask for a backup of the data directory and the seed first. Roster and bond RPCs change the byte order of keys and transaction IDs. Version 19 stops at block 237,014, about 8 December UTC; Version 20 warns from block 238,792 and stops at block 262,984, about 15 December UTC.", source: "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20", kind: "Network" },
   { date: "8 Dec 2026", title: "v21 · traffic caps and withdrawal dates", detail: "Version 21 keeps the data directory and talks to v20 nodes, with no network upgrade and nothing to migrate. It adds optional caps on peer traffic, shows on a bond’s row when it can be withdrawn, and calls BFT blocks Trailing Finality Certificates in logs and exports. Version 20 stops at block 262,984, about 15 December UTC; Version 21 warns from block 263,292 and stops at block 287,484, about 22 December UTC.", source: "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v21", kind: "Network" },
+  { date: "17 Dec 2026", title: "v22 · built-in miner off by default", detail: "Version 22 keeps the data directory and talks to v21 nodes, with no network upgrade. Its first start converts the stored data, and the node shows 0 peers until that is done: about 15 minutes on Shielded Labs’ nodes. The built-in miner is now off unless the config turns it on. A finalizer votes for a proposal only while the proposal’s snapshot is in its own best chain, and the record of its votes moves to a file next to the seed. The notes ask for a backup first and say a finalizer must not go back to v21. Nodes can also prove their chain’s work to peers with FlyClient proofs. Version 21 stops at block 287,484, about 22 December UTC; Version 22 warns from block 318,184 and stops at block 342,376, about 7 January UTC.", source: "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22", kind: "Network" },
 ] as const;

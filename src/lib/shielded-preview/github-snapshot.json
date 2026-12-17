@@ -1,5 +1,5 @@
 {
-  "capturedAt": "2026-12-17T02:11:36Z",
+  "capturedAt": "2026-12-17T06:05:39Z",
   "perRepositoryLimit": 100,
   "repos": [
     {
@@ -10,6 +10,237 @@
       "url": "https://github.com/ShieldedLabs/crosslink_monolith",
       "language": "Rust",
       "commits": [
+        {
+          "sha": "fd769077bab40e69360f0c40b78b069360bb5ead",
+          "title": "Merge commit '79d1207906a2ee3c4639389ab383dcae53c6646e'",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-17T03:21:52Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/fd769077bab40e69360f0c40b78b069360bb5ead"
+        },
+        {
+          "sha": "79d1207906a2ee3c4639389ab383dcae53c6646e",
+          "title": "Squashed 'crosslink_book/' changes from da0ce86d..4c93007e",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-17T03:20:56Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/79d1207906a2ee3c4639389ab383dcae53c6646e"
+        },
+        {
+          "sha": "029368143069ee334c022c8a4d991368ee508ad5",
+          "title": "Crosslink: Count end of support from release height 269,800",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-17T02:23:19Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/029368143069ee334c022c8a4d991368ee508ad5"
+        },
+        {
+          "sha": "5533496dcc54fa437330358eade44471d8357a91",
+          "title": "Docs: Name BLINCS as the finalizer cold key scheme",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T23:37:41Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/5533496dcc54fa437330358eade44471d8357a91"
+        },
+        {
+          "sha": "020e21d251d1b41dffe5e0c8be596ed513c36ba0",
+          "title": "Docs: Add the Feature Net Upgrade process (ShieldedLabs/crosslink_projmgmt#17)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T22:19:58Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/020e21d251d1b41dffe5e0c8be596ed513c36ba0"
+        },
+        {
+          "sha": "297cf8bd2afe2115fa5de3a9bd8d9915274857c5",
+          "title": "Docs: Rewrite the book as one Design chapter per ZIP and prune its draft-era text",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T22:08:48Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/297cf8bd2afe2115fa5de3a9bd8d9915274857c5"
+        },
+        {
+          "sha": "dc4214c0ae3e2b73c5b520c77b71c0133e251489",
+          "title": "Docs: Move the book into Introduction, Design, Specification and Analysis parts",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:59:59Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/dc4214c0ae3e2b73c5b520c77b71c0133e251489"
+        },
+        {
+          "sha": "6ab9ea92a7a1039f2fba415e4547fc6d49f99d3f",
+          "title": "Docs: Drop the remaining denials of absent finality rules from the Specification",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:49:27Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/6ab9ea92a7a1039f2fba415e4547fc6d49f99d3f"
+        },
+        {
+          "sha": "5d2fab5074c30a90c572f2394608b371f4ded65e",
+          "title": "Docs: Model participant incentives on the 50/50 issuance paid every block",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:39:37Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/5d2fab5074c30a90c572f2394608b371f4ded65e"
+        },
+        {
+          "sha": "450ddd0cfd2a22ed19f3c46702a48d1e8c9ae3b1",
+          "title": "Docs: Call finality a ratchet without the contrast",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:28:16Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/450ddd0cfd2a22ed19f3c46702a48d1e8c9ae3b1"
+        },
+        {
+          "sha": "6360d028617e483b617210da42657297a5d6ad5f",
+          "title": "Docs: State the finality gap and the rationale as Crosslink has them, without the designs it lacks",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:20:53Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/6360d028617e483b617210da42657297a5d6ad5f"
+        },
+        {
+          "sha": "a2b12f1b47618e0c2f5cd95605df9e94d7c03699",
+          "title": "Dev: Stop triage filing new issues on the Crosslink board",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:09:25Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/a2b12f1b47618e0c2f5cd95605df9e94d7c03699"
+        },
+        {
+          "sha": "bb60a7d2a4bd8d5f105d5491192953b9a44cefe1",
+          "title": "Docs: Add serve.bat to read the book locally as it changes",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T20:48:07Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/bb60a7d2a4bd8d5f105d5491192953b9a44cefe1"
+        },
+        {
+          "sha": "f772f546aacd70f30f4f21c414c14262feb0132d",
+          "title": "Docs: Fold FINALITY.md into the Finality ZIP, glossary and code comments, and delete it",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T20:08:55Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/f772f546aacd70f30f4f21c414c14262feb0132d"
+        },
+        {
+          "sha": "7ccea6daaae41a171d5670b63a6b882d02e162f9",
+          "title": "Docs: State the TFL Book content Crosslink needs in the book and ZIPs, crediting it once",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T20:03:29Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/7ccea6daaae41a171d5670b63a6b882d02e162f9"
+        },
+        {
+          "sha": "28f00aa12c45d6b396c584e6483688f44f8782ba",
+          "title": "Docs: Remove the TFC-fork stall and node rule, leaving #537 open in the ZIPs (#537)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T19:47:57Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/28f00aa12c45d6b396c584e6483688f44f8782ba"
+        },
+        {
+          "sha": "6c669e951c0662173a4f42a887d2ba5843c02e35",
+          "title": "Docs: Merge each ZIP's rationale into about five topics",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T19:07:47Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/6c669e951c0662173a4f42a887d2ba5843c02e35"
+        },
+        {
+          "sha": "01a27c90f7be41ece46d10129568389eb5ba4072",
+          "title": "Docs: Bring the Crosslink ZIPs into ZIP 0 and upstream ZIP form",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T18:32:46Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/01a27c90f7be41ece46d10129568389eb5ba4072"
+        },
+        {
+          "sha": "a6b43016174f9fce308b335666680ccccf7ea9e7",
+          "title": "Docs: Strip history, rejected designs and code citations from the ZIPs",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T18:14:23Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/a6b43016174f9fce308b335666680ccccf7ea9e7"
+        },
+        {
+          "sha": "bd7cf3f621b8725ef43af7c8679ef002cb02d8c5",
+          "title": "Docs: Make finalizers stall on a TFC fork until a slash fork (#537)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T17:36:14Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/bd7cf3f621b8725ef43af7c8679ef002cb02d8c5"
+        },
+        {
+          "sha": "13b77c1eec26b45eb35837d2961cb4fc17970b08",
+          "title": "Docs: Narrow the Finality ZIP's TFC-fork sentence and drop a code prediction (#537)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T15:28:15Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/13b77c1eec26b45eb35837d2961cb4fc17970b08"
+        },
         {
           "sha": "c4cb6a8acc6b259d8e4ec1671390a900a64c07fa",
           "title": "Merge commit 'ca6581322d4587bbe562c5dbe30fe83f29f22537'",
@@ -878,240 +1109,9 @@
           "authorType": "User",
           "date": "2026-12-08T22:25:06Z",
           "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/c547aab7b0b287280ace2edec9d1d15ba31a3e31"
-        },
-        {
-          "sha": "3108bd3afd4b5da13b4cb6d30277403105773cf6",
-          "title": "Merge branch 'main' into dev",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-12-08T22:24:14Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/3108bd3afd4b5da13b4cb6d30277403105773cf6"
-        },
-        {
-          "sha": "fd239c145d494a0d1e50b82456fbb5772c64da80",
-          "title": "Merge branch 'pick-461-onto-main'",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-12-08T22:08:02Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/fd239c145d494a0d1e50b82456fbb5772c64da80"
-        },
-        {
-          "sha": "0926c34a1f9c2fc24454bca9837a9166727ec552",
-          "title": "Tenderlink: Document what Tendermint needs from validity and how Indeterminate answers it (#521)",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-12-08T21:31:38Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/0926c34a1f9c2fc24454bca9837a9166727ec552"
-        },
-        {
-          "sha": "352fbac146483d5cf4d0e8fc3165ddb93491f6c5",
-          "title": "Gui: Lock a waiting bond's withdraw row and add a stalled-finality scene to show each wait (#439)",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-12-08T21:15:44Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/352fbac146483d5cf4d0e8fc3165ddb93491f6c5"
-        },
-        {
-          "sha": "bcbddbfaf0967981405994695eccb8ba25412c82",
-          "title": "Merge branch 'main' of https://github.com/ShieldedLabs/crosslink_monolith",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-12-08T17:14:17Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/bcbddbfaf0967981405994695eccb8ba25412c82"
-        },
-        {
-          "sha": "799443ad81acf974f609d10783977ae33f9b85d0",
-          "title": "Gui: Disable a bond's withdrawal until the chain allows it and say when it will (#439)",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-12-08T16:19:22Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/799443ad81acf974f609d10783977ae33f9b85d0"
-        },
-        {
-          "sha": "1c8eed085844b2a2515c09d6117be302768e9efb",
-          "title": "Crosslink: Rename BFT blocks to trailing finality certificates (TFC)",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-08T16:12:19Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/1c8eed085844b2a2515c09d6117be302768e9efb"
-        },
-        {
-          "sha": "c4f8fa56033824a73098b4c6c34d37c51a641b8d",
-          "title": "Gui: Show BFT block hashes in stored order and type the block map's hashes (#461, #462)",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-02T12:43:22Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/c4f8fa56033824a73098b4c6c34d37c51a641b8d"
-        },
-        {
-          "sha": "ab51de5bc740889445f80cbbb0b19b472c3fef49",
-          "title": "Wallet: Print hashes through their own types and drop LEHash (#462)",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-02T12:32:46Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/ab51de5bc740889445f80cbbb0b19b472c3fef49"
-        },
-        {
-          "sha": "ec604575bb4eb20677b98faececc65e45a129f7f",
-          "title": "Crosslink: Rename Blake3Hash to BftBlockHash and type vote namespaces as VoteNamespace (#462)",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-02T12:32:39Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/ec604575bb4eb20677b98faececc65e45a129f7f"
-        },
-        {
-          "sha": "18c64e340268250c716de98a7373bc4596cf4692",
-          "title": "Wallet: Build the tests again with the typed roster key, stake txid and bond signature",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-02T12:32:32Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/18c64e340268250c716de98a7373bc4596cf4692"
-        },
-        {
-          "sha": "3a0b2592b20461bbf1394e857aee076ea008a4b9",
-          "title": "Tests: A RESTART can bring the node back with a new node config",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-08T15:12:24Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/3a0b2592b20461bbf1394e857aee076ea008a4b9"
-        },
-        {
-          "sha": "566c7e71dfc1801d30d743214d6cd2a2784fcb7a",
-          "title": "Tests: The fuzzer restarts the node in an eighth of its inputs, and the harness waits for the sync thread after a restart",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-08T15:08:21Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/566c7e71dfc1801d30d743214d6cd2a2784fcb7a"
-        },
-        {
-          "sha": "3df44a4ca597313ef6dbb3816eb0501957f5f399",
-          "title": "State: Back up a block that several chains share once, not once for each chain",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-08T14:45:56Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/3df44a4ca597313ef6dbb3816eb0501957f5f399"
-        },
-        {
-          "sha": "8d13cb41583959ce5925709576d3924e681533fa",
-          "title": "Tests: The guided fuzzer counts only kept inputs' edges as the corpus's",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-08T14:28:06Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/8d13cb41583959ce5925709576d3924e681533fa"
-        },
-        {
-          "sha": "d00f0135d0f38dc300352d25a0a8a83c0ebed973",
-          "title": "Sync: Open the sync thread's wake channel before genesis gives the node a tip",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-08T14:22:57Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/d00f0135d0f38dc300352d25a0a8a83c0ebed973"
-        },
-        {
-          "sha": "d567e33b50f8a904e4e74201ade574a888dc08fb",
-          "title": "Reviews: Link every open recommendation to its issue, and mark the ones done since October",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-07T19:29:11Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/d567e33b50f8a904e4e74201ade574a888dc08fb"
-        },
-        {
-          "sha": "d16279f01d1874c0a8d732831fcb2b8a078a8d7c",
-          "title": "Reviews: Re-check the review table and the staking audit against dev, with an issue for every open row",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-07T18:46:27Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/d16279f01d1874c0a8d732831fcb2b8a078a8d7c"
-        },
-        {
-          "sha": "f15d6c8151083e3bf8a03be37c49890291d942ff",
-          "title": "Consensus: Revert the 2 MB block limit from FeaturenetUpgrade3 (#168)",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-07T18:43:21Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/f15d6c8151083e3bf8a03be37c49890291d942ff"
-        },
-        {
-          "sha": "2e819cf153a4fab16f55e6b0eb17c368caed64f2",
-          "title": "Import: Count an instruction that does not parse as failed, and add --exit to stop with a status saying how the import went",
-          "author": "Andrew",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-07T16:14:17Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/2e819cf153a4fab16f55e6b0eb17c368caed64f2"
-        },
-        {
-          "sha": "c411819843b0fb0df852bf4b7589e1edad9f78a2",
-          "title": "Merge branch 'main' into dev",
-          "author": "Sam H. Smith",
-          "login": null,
-          "avatarUrl": null,
-          "profileUrl": null,
-          "authorType": null,
-          "date": "2026-12-07T16:11:05Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_monolith/commit/c411819843b0fb0df852bf4b7589e1edad9f78a2"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "zero",
@@ -3333,7 +3333,7 @@
           "url": "https://github.com/ShieldedLabs/shielded_transport_pigeon/commit/a77776bf2c115e40d599cfdbe436bcc707ce9f7e"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "crosslink_book",
@@ -3343,6 +3343,182 @@
       "url": "https://github.com/ShieldedLabs/crosslink_book",
       "language": "JavaScript",
       "commits": [
+        {
+          "sha": "3c766dab8e062787cd7e8517637345aa8711ad69",
+          "title": "Docs: Name BLINCS as the finalizer cold key scheme",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T23:37:41Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/3c766dab8e062787cd7e8517637345aa8711ad69"
+        },
+        {
+          "sha": "fe57ceb3b47d15727de1c348913c7e0a7c1d642b",
+          "title": "Docs: Rewrite the book as one Design chapter per ZIP and prune its draft-era text",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T22:08:48Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/fe57ceb3b47d15727de1c348913c7e0a7c1d642b"
+        },
+        {
+          "sha": "7f81bae66cf9f7844dfffd150d73d09409b78ee6",
+          "title": "Docs: Move the book into Introduction, Design, Specification and Analysis parts",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:59:59Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/7f81bae66cf9f7844dfffd150d73d09409b78ee6"
+        },
+        {
+          "sha": "277513538a4020201ffb1ebe02e91782f82484b1",
+          "title": "Docs: Drop the remaining denials of absent finality rules from the Specification",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:49:27Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/277513538a4020201ffb1ebe02e91782f82484b1"
+        },
+        {
+          "sha": "f0ef69faffe12e584f9a5e0f7bd8b65ac5c909fe",
+          "title": "Docs: Model participant incentives on the 50/50 issuance paid every block",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:39:37Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/f0ef69faffe12e584f9a5e0f7bd8b65ac5c909fe"
+        },
+        {
+          "sha": "9c7cd64b74ce81eb0c139fb2e1fc26f636282f2d",
+          "title": "Docs: Call finality a ratchet without the contrast",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:28:16Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/9c7cd64b74ce81eb0c139fb2e1fc26f636282f2d"
+        },
+        {
+          "sha": "d5cb1d21709d3b5fd81709dd21e0a272fae92575",
+          "title": "Docs: State the finality gap and the rationale as Crosslink has them, without the designs it lacks",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T21:20:53Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/d5cb1d21709d3b5fd81709dd21e0a272fae92575"
+        },
+        {
+          "sha": "8ee9722593d18fd2d734f73e01002f247056ce2f",
+          "title": "Docs: Add serve.bat to read the book locally as it changes",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T20:48:07Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/8ee9722593d18fd2d734f73e01002f247056ce2f"
+        },
+        {
+          "sha": "3f5751d63020380f0e24e58016919846294759a6",
+          "title": "Docs: Fold FINALITY.md into the Finality ZIP, glossary and code comments, and delete it",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T20:08:55Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/3f5751d63020380f0e24e58016919846294759a6"
+        },
+        {
+          "sha": "a48ad62105716b7195b0022ddf1f631ad77788af",
+          "title": "Docs: State the TFL Book content Crosslink needs in the book and ZIPs, crediting it once",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T20:03:29Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/a48ad62105716b7195b0022ddf1f631ad77788af"
+        },
+        {
+          "sha": "caecc0e295056cce60c6e21899f79498cb064175",
+          "title": "Docs: Remove the TFC-fork stall and node rule, leaving #537 open in the ZIPs (#537)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T19:47:57Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/caecc0e295056cce60c6e21899f79498cb064175"
+        },
+        {
+          "sha": "c29b6be9a28fcf4fc8d5ad39a95f4602cef95bd8",
+          "title": "Docs: Merge each ZIP's rationale into about five topics",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T19:07:47Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/c29b6be9a28fcf4fc8d5ad39a95f4602cef95bd8"
+        },
+        {
+          "sha": "856a6c816552f95b046a8a187556d3e5082532e7",
+          "title": "Docs: Bring the Crosslink ZIPs into ZIP 0 and upstream ZIP form",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T18:32:46Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/856a6c816552f95b046a8a187556d3e5082532e7"
+        },
+        {
+          "sha": "a5814abc0a21d8e73ce83915d52a4bbd0b6d0c8b",
+          "title": "Docs: Strip history, rejected designs and code citations from the ZIPs",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T18:14:23Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/a5814abc0a21d8e73ce83915d52a4bbd0b6d0c8b"
+        },
+        {
+          "sha": "e2d554158bd1a662bb312dc16ed7cfb78374f110",
+          "title": "Docs: Make finalizers stall on a TFC fork until a slash fork (#537)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T17:36:14Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/e2d554158bd1a662bb312dc16ed7cfb78374f110"
+        },
+        {
+          "sha": "3a0e48ff0dcc3fbb8e650f50d3f081b69fb0bab8",
+          "title": "Docs: Narrow the Finality ZIP's TFC-fork sentence and drop a code prediction (#537)",
+          "author": "Phillip Trudeau-Tavara",
+          "login": "pmttavara",
+          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
+          "profileUrl": "https://github.com/pmttavara",
+          "authorType": "User",
+          "date": "2026-12-16T15:28:15Z",
+          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/3a0e48ff0dcc3fbb8e650f50d3f081b69fb0bab8"
+        },
         {
           "sha": "4c93007e456324423eb1253abdcba2b168f818bc",
           "title": "Docs: Draft every Crosslink ZIP section and split out slash forks",
@@ -4266,185 +4442,9 @@
           "authorType": "User",
           "date": "2026-09-21T20:16:30Z",
           "url": "https://github.com/ShieldedLabs/crosslink_book/commit/78373c284a68eb8f38c735cff5da896c753394b8"
-        },
-        {
-          "sha": "e71805ae3264190d48d216871178b090810f993d",
-          "title": "Finality docs: Move some docs into the crosslink book",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T19:32:57Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/e71805ae3264190d48d216871178b090810f993d"
-        },
-        {
-          "sha": "68e8571f92b5f7e0d900620b633e1916fcc17c9a",
-          "title": "Merge branch 'dev' into code",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T19:37:49Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/68e8571f92b5f7e0d900620b633e1916fcc17c9a"
-        },
-        {
-          "sha": "5884e7ed8fa0eb4004be0b13955d2a904e4f8e04",
-          "title": "Merge branch 'dev'",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T19:36:15Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/5884e7ed8fa0eb4004be0b13955d2a904e4f8e04"
-        },
-        {
-          "sha": "e38bab076a4127e72d68daf5672fc96d6cfa0cc1",
-          "title": "Test change",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T19:35:45Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/e38bab076a4127e72d68daf5672fc96d6cfa0cc1"
-        },
-        {
-          "sha": "405c7e7c9f0ef0230d8fc25a6505ce64d94e38ed",
-          "title": "Merge pull request #1 from ShieldedLabs/copilot/complete-book-rendering-tasks",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T17:07:02Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/405c7e7c9f0ef0230d8fc25a6505ce64d94e38ed"
-        },
-        {
-          "sha": "4e0d4083255f104498413051e7ca0a358d4e1505",
-          "title": "Merge pull request #6 from ShieldedLabs/copilot/update-github-pages-permissions",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T17:01:19Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/4e0d4083255f104498413051e7ca0a358d4e1505"
-        },
-        {
-          "sha": "58f6effc8779707a27441314528b4a651f5e2a4c",
-          "title": "Update publish-multibranch.yml",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T16:54:49Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/58f6effc8779707a27441314528b4a651f5e2a4c"
-        },
-        {
-          "sha": "3caa5c788e8f84242b49bc219d7127ba67e81b90",
-          "title": "Update multi-branch-render.sh",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T16:40:09Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/3caa5c788e8f84242b49bc219d7127ba67e81b90"
-        },
-        {
-          "sha": "0569806699f4bd4505e653564ccc13c28531b2fb",
-          "title": "Update multi-branch-render.sh",
-          "author": "Phillip Trudeau-Tavara",
-          "login": "pmttavara",
-          "avatarUrl": "https://avatars.githubusercontent.com/u/34119228?v=4",
-          "profileUrl": "https://github.com/pmttavara",
-          "authorType": "User",
-          "date": "2026-09-21T16:33:19Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/0569806699f4bd4505e653564ccc13c28531b2fb"
-        },
-        {
-          "sha": "eaf47226887d1d2facf09057406e68d96bbefc68",
-          "title": "Restore Pages workflow permissions",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:21:19Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/eaf47226887d1d2facf09057406e68d96bbefc68"
-        },
-        {
-          "sha": "229545a3d2b9e04495850b3bba545cb94729019b",
-          "title": "Build multibranch output into staging dir",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:12:06Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/229545a3d2b9e04495850b3bba545cb94729019b"
-        },
-        {
-          "sha": "34e664c4c1bdfcba306cce85ad40349f7d1ef670",
-          "title": "Target mdbook-mermaid install at book root",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:11:28Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/34e664c4c1bdfcba306cce85ad40349f7d1ef670"
-        },
-        {
-          "sha": "3a33f24638c08446837649e00255ef72c4733048",
-          "title": "Trim unused workflow token scopes",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:10:49Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/3a33f24638c08446837649e00255ef72c4733048"
-        },
-        {
-          "sha": "2a54fc3dccc5bf0cdb5055f8b98f041f739a046e",
-          "title": "URL-encode branch links in index",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:10:16Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/2a54fc3dccc5bf0cdb5055f8b98f041f739a046e"
-        },
-        {
-          "sha": "df48f7b36bf45417eb41855438f002f91dd274e1",
-          "title": "Make mermaid detection best effort",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:09:49Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/df48f7b36bf45417eb41855438f002f91dd274e1"
-        },
-        {
-          "sha": "89f26977d404057885f8db41f47a67a97880fc80",
-          "title": "Escape branch names in generated index",
-          "author": "copilot-swe-agent[bot]",
-          "login": "Copilot",
-          "avatarUrl": "https://avatars.githubusercontent.com/in/1143301?v=4",
-          "profileUrl": "https://github.com/apps/copilot-swe-agent",
-          "authorType": "Bot",
-          "date": "2026-09-21T16:09:21Z",
-          "url": "https://github.com/ShieldedLabs/crosslink_book/commit/89f26977d404057885f8db41f47a67a97880fc80"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "zebra-dynamic-fees",
@@ -5555,7 +5555,7 @@
           "url": "https://github.com/ShieldedLabs/zebra-dynamic-fees/commit/7e27fef107188d3290ab9d9bb84d8a37edbdc985"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "sl-orchard",
@@ -6666,7 +6666,7 @@
           "url": "https://github.com/ShieldedLabs/sl-orchard/commit/10e34a1afba92c61f95dfedc8337c8bb93054e93"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "nsm",
@@ -6809,7 +6809,7 @@
           "url": "https://github.com/ShieldedLabs/nsm/commit/40e41d1b44da7c46b484a3a9d1006e3f0ae30456"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "fees-monolith",
@@ -7018,7 +7018,7 @@
           "url": "https://github.com/ShieldedLabs/fees-monolith/commit/324ceba0aa93daba1fd5dfa8715b8093f522ee59"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "cargo_cosmo",
@@ -7535,7 +7535,7 @@
           "url": "https://github.com/ShieldedLabs/cargo_cosmo/commit/01ee6c0b17e1406b91b04c99f491873bc7ccb741"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     },
     {
       "name": "softer_gui",
@@ -8008,12 +8008,12 @@
           "url": "https://github.com/ShieldedLabs/softer_gui/commit/280f7552702e0c7132ee9d9c3b48db139ed6b7a5"
         }
       ],
-      "fetchedAt": "2026-12-17T02:11:36Z"
+      "fetchedAt": "2026-12-17T06:05:39Z"
     }
   ],
   "crosslinkRelease": {
-    "tag": "v21",
-    "publishedAt": "2026-12-08T23:24:09Z",
-    "url": "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v21"
+    "tag": "v22",
+    "publishedAt": "2026-12-17T05:45:32Z",
+    "url": "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22"
   }
 }

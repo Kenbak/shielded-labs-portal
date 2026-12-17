@@ -40,22 +40,37 @@ describe('Crosslink participation guide', () => {
   it('sends each step to the release notes that carry its instructions', () => {
     // The notes of the release under review list changes only; the walkthrough was last published with an earlier one.
     expect(instructionsTag).not.toBe(releaseTag);
-    const [install, , funds, stake, retarget, withdraw] = steps;
+    const [install, sync, funds, stake, retarget, withdraw] = steps;
     expect(install.href).toBe(releaseNotes);
     for (const step of [funds, stake, retarget, withdraw]) expect(step.href, step.title).toBe(instructionsNotes);
     expect(withdraw.update).toEqual({ label: 'v19 withdrawal rule', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v19' });
     expect(install.update).toEqual({ label: 'v20 seed move', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20' });
+    expect(sync.update).toEqual({ label: 'v22 first start', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22' });
+    expect(funds.update).toEqual({ label: 'v22 miner setting', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22' });
     const guide = render(null);
     expect(guide).toContain(`Step-by-step instructions were last published in the ${instructionsTag} release notes; later notes list changes only.`);
     expect(guide).toContain(`The ${instructionsTag} instructions describe copying your desktop finalizer identity`);
     expect(guide).toContain(`${instructionsTag} finalizer instructions`);
     expect(guide).toContain('v19 withdrawal rule');
-    expect(operateSteps.map(step => step.href)).toEqual([releaseNotes, instructionsNotes, 'https://ctaz.cash/']);
+    expect(operateSteps.map(step => step.href)).toEqual([releaseNotes, instructionsNotes, 'https://github.com/ShieldedLabs/crosslink_monolith/blob/v22/FINALIZER_RECOVERY.md', 'https://ctaz.cash/']);
+  });
+
+  it('tells testers and finalizers what v22 changed for them', () => {
+    const guide = render(null);
+    // The walkthrough in the v17 notes still says the app mines by default; v22 turned that off.
+    expect(guide).not.toContain('mining starts after sync by default');
+    expect(guide).toContain('From v22, the built-in miner is off by default');
+    expect(guide).toContain('shows 0 peers until it is done');
+    const operate = render('operate');
+    expect(operate).toContain('a finalizer must not go back to v21');
+    expect(operate).toContain('tenderlink.wal');
+    // Its steps now rest on two releases, so the footer credits the links and not one of them.
+    expect(operate).toContain('OpenZcash summary of the linked instructions.');
   });
 
   it('records each release since the one the guide last named', () => {
     const releases = history.filter(event => /^v(1[5-9]|2\d) /.test(event.title));
-    expect(releases.map(event => event.title.slice(0, 3))).toEqual(['v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21']);
+    expect(releases.map(event => event.title.slice(0, 3))).toEqual(['v15', 'v16', 'v17', 'v18', 'v19', 'v20', 'v21', 'v22']);
     for (const event of releases) expect(event.source).toBe(`https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/${event.title.slice(0, 3)}`);
     expect(releases.at(-1)!.date).toBe(releaseDate);
   });
@@ -73,7 +88,7 @@ describe('Crosslink participation guide', () => {
     expect(guide).toContain('Running a finalizer?');
     expect(guide).toContain('Using a phone?');
     expect(guide).toContain(`Sources checked ${sourcesChecked}`);
-    expect(operateSteps).toHaveLength(3);
+    expect(operateSteps).toHaveLength(4);
   });
   it('opens on the path its address names, and on the testing checklist otherwise', () => {
     expect(render('operate')).toContain('Prepare your finalizer.');
@@ -90,6 +105,8 @@ describe('Crosslink participation guide', () => {
     // The explorer describes itself as independent; the portal must not present it as a Shielded Labs service.
     expect(scan.note).toContain('Independently maintained; it does not represent an official Zcash or Shielded Labs service.');
     expect(scan.author).not.toMatch(/shielded labs/i);
+    // Both sites name the release they follow in their header; repeating it here would go stale every week.
+    for (const name of ['cTAZ', 'Crosslink Scan']) expect(communityTools.find(tool => tool.name === name)!.note, name).not.toMatch(/\bv\d+\b/);
     for (const tool of communityTools) {
       expect(tools).toContain(text(tool.name));
       expect(tools).toContain(text(tool.author));

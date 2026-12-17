@@ -164,7 +164,7 @@
     ]
   },
   "release": {
-    "reviewed": "v21",
+    "reviewed": "v22",
     "instructions": "v17",
     "instructionsNotes": "https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v17",
     "releases": "https://github.com/ShieldedLabs/crosslink_monolith/releases"

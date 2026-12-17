@@ -200,7 +200,7 @@ export default function CrosslinkParticipate({ project, view, headingRef, onFoll
               <h3>Prepare your finalizer.</h3>
               <p>Use the release instructions for your network. Keep your node online and verify its participation.</p>
               <ol className={s.operate}>{operateSteps.map((step, index) => <li key={step.title}><span aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><div><h4>{step.title}</h4><p>{step.text}</p><Source href={step.href} onFollow={onFollow}>{step.link}</Source></div></li>)}</ol>
-              <p className={s.note}>OpenZcash summary of the linked {instructionsTag} instructions.{current.tag !== releaseTag && ` The current release is ${current.tag}; check its notes for changes.`} Follow the documentation for the release you run.</p>
+              <p className={s.note}>OpenZcash summary of the linked instructions.{current.tag !== releaseTag && ` The current release is ${current.tag}; check its notes for changes.`} Follow the documentation for the release you run.</p>
             </>}
           </section>
           <aside className={s.aside}>

@@ -8,7 +8,7 @@ export const NETWORK_DIAGNOSTICS = 'https://ctaz.cash/';
 /** The guide was written for OpenZcash, which keeps the same text and checks its sources. */
 export const GUIDE_SOURCE = 'https://openzcash.org/ongoing-test/crosslink';
 
-// Exact titles checked against the upstream GitHub API on 16 Dec 2026.
+// Exact titles checked against the upstream GitHub API on 17 Dec 2026.
 // This is a curated index, not an assignment board or live issue-status feed.
 /** Anchor of a tool's card, so a search result can land on it. */
 export const toolAnchor = (name: string) => `tool-${name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
@@ -29,9 +29,9 @@ export const participationPaths: { id: GuidePath; label: string }[] = [
 type Part = string | { bold: string };
 /** `href` opens the notes that carry the step's instructions; `update` links a later change to them. */
 export const steps: { title: string; body: Part[]; check: string; href: string; update?: { label: string; href: string } }[] = [
-  { title: 'Install & back up', body: ['Download the build for your OS. Open the app and privately back up your test-wallet seed. Use cTAZ only. Shielded Labs ships weekly; only the current chain earns rewards, so upgrade within a week of each release. Coming from v19 or earlier, run ', { bold: 'migrate-seed' }, ' once before starting: v20 moved the seed out of the chain cache.'], check: 'Record your OS and build.', href: releaseNotes, update: { label: 'v20 seed move', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20' } },
-  { title: 'Sync the network', body: ['Let the node catch up. Compare a block’s height and hash with a same-network explorer. Check that finalized height advances too.'], check: 'Matching chain. Advancing finality.', href: `${FORUM}/66` },
-  { title: 'Get test funds', body: ['Request cTAZ from the app’s faucet, or mine. Desktop CPU mining starts after sync by default.'], check: 'Funds arrive in your own wallet.', href: instructionsNotes },
+  { title: 'Install & back up', body: ['Download the build for your OS; the macOS one can come a day later. Open the app and privately back up your test-wallet seed. Use cTAZ only. Shielded Labs ships weekly; only the current chain earns rewards, so back up and upgrade within a week of each release. Coming from v19 or earlier, run ', { bold: 'migrate-seed' }, ' once before starting.'], check: 'Record your OS and build.', href: releaseNotes, update: { label: 'v20 seed move', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v20' } },
+  { title: 'Sync the network', body: ['Let the node catch up. The first start after upgrading to v22 converts the stored data and shows 0 peers until it is done: about 15 minutes on Shielded Labs’ nodes. Compare a block’s height and hash with a same-network explorer. Check that finalized height advances too.'], check: 'Matching chain. Advancing finality.', href: `${FORUM}/66`, update: { label: 'v22 first start', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22' } },
+  { title: 'Get test funds', body: ['Request cTAZ from the app’s faucet, or mine. From v22, the built-in miner is off by default; the v22 notes show the setting that turns it on.'], check: 'Funds arrive in your own wallet.', href: instructionsNotes, update: { label: 'v22 miner setting', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22' } },
   { title: 'Choose a finalizer & stake', body: ['Check recent votes, then copy a finalizer’s identity. During a staking window: ', { bold: 'Stake → Paste Identity → amount.' }], check: 'Confirm the bond and destination.', href: instructionsNotes },
   { title: 'Change your delegation', body: ['Open ', { bold: 'Edit Stake' }, ', select a bond and retarget it to another finalizer. Retargeting also works outside staking windows.'], check: 'Same bond, new destination.', href: instructionsNotes },
   { title: 'Unstake & withdraw', body: ['Begin unbonding in ', { bold: 'Edit Stake' }, '. Once the bond is withdrawable, withdraw during an allowed window; from v21, the bond’s row says when that is. From block 213,000, a bond can be withdrawn only once the block that unstaked it is final; the v19 notes say this rule may change.'], check: 'Confirm the transaction and returned funds.', href: instructionsNotes, update: { label: 'v19 withdrawal rule', href: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v19' } },
@@ -57,8 +57,9 @@ export const pathNotes: Record<GuidePath, { heading: string; detail: string; rul
 };
 
 export const operateSteps = [
-  { title: 'Confirm the release', text: 'Check your build and network before following operator instructions.', link: `${releaseTag} release notes`, href: releaseNotes },
+  { title: 'Confirm the release', text: 'Check your build and network before following operator instructions. Back up before upgrading: once v22 has run, a finalizer must not go back to v21.', link: `${releaseTag} release notes`, href: releaseNotes },
   { title: 'Set up your identity', text: 'Review the documented delegation and finalizer setup.', link: `${instructionsTag} finalizer instructions`, href: instructionsNotes },
+  { title: 'Keep the vote record', text: 'From v22, the file tenderlink.wal, next to the seed, records what your key signed. Back up and move the two together, never delete it on its own, and run each key on one node only.', link: 'Finalizer recovery', href: 'https://github.com/ShieldedLabs/crosslink_monolith/blob/v22/FINALIZER_RECOVERY.md' },
   { title: 'Observe participation', text: 'Check roster membership, recent votes and advancing finality with same-network tools.', link: 'Network diagnostics', href: NETWORK_DIAGNOSTICS },
 ];
 

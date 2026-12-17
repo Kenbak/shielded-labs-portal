@@ -224,7 +224,7 @@ describe('Project development records', () => {
     for (const item of feed.slice(0, 10)) expect(shown).toContain(item.title.replaceAll('&', '&amp;'));
     expect(shown).not.toContain(feed[10].title.replaceAll('&', '&amp;'));
     expect(shown).toContain(`Show all ${feed.length}`);
-    expect(shown).toContain('href="https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v21"');
+    expect(shown).toContain('href="https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v22"');
     for (const id of ['nsm', 'ironwood', 'zero']) expect(progress(id)).not.toContain('id="project-updates"');
   });
 

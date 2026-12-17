@@ -54,5 +54,5 @@ export const crosslinkVideoCount = workshops.length + milestoneVideos.length + e
 // The next session, once the organizers announce one. The feature-net thread, where the last four were
 // announced, was read on the date below: no announcement after the 1 October 2026 session (posts up to 125).
 export const nextWorkshop: { date: string; venue: Workshop["venue"]; announcement: string } | null = null;
-export const nextWorkshopChecked = "30 Nov 2026";
+export const nextWorkshopChecked = "17 Dec 2026";
 export const workshopAnnouncements = "https://forum.zcashcommunity.com/t/crosslink-incentivized-feature-net/55210";
