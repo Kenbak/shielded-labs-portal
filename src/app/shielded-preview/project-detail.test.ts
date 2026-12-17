@@ -3,6 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { projects } from '@/lib/shielded-preview/content';
 import { crosslinkFeed } from '@/lib/shielded-preview/crosslink/feed';
+import { crosslinkTakePart } from '@/lib/shielded-preview/crosslink/take-part';
 import { crosslinkStatus } from '@/lib/shielded-preview/crosslink/status';
 import { crosslinkElsewhere } from '@/lib/shielded-preview/crosslink/elsewhere';
 import { crosslinkFacts } from '@/lib/shielded-preview/crosslink/facts';
@@ -165,7 +166,7 @@ describe('Project development records', () => {
     expect(page.indexOf('aria-label="Choose where to start"')).toBeLessThan(page.indexOf('id="project-overview"'));
     expect(page).toContain('id="project-start"');
     const newcomers = page.slice(page.indexOf('id="start-new"'), page.indexOf('id="start-engineers"'));
-    const engineers = page.slice(page.indexOf('id="start-engineers"'), page.indexOf('Test guide &amp; community tools'));
+    const engineers = page.slice(page.indexOf('id="start-engineers"'), page.indexOf('Research &amp; guides'));
     // The first door is the reading the page already opened with; the second is hidden until chosen.
     for (const title of ['Crosslink overview', 'Crosslink FAQ', 'Crosslink economics']) expect(newcomers).toContain(title);
     expect(page).toMatch(/id="start-engineers"[^>]*hidden=""/);
@@ -173,6 +174,23 @@ describe('Project development records', () => {
     expect(engineers).toContain('href="#project-zips"');
     expect(engineers).toContain('href="?view=projects&amp;project=crosslink&amp;section=development"');
     for (const id of ['nsm', 'ironwood', 'zero']) expect(overview(id)).not.toContain('Choose where to start');
+  });
+
+  it('shows the ways to take part on the Crosslink overview, each opening its own page', () => {
+    const overview = (id: string) => renderToStaticMarkup(createElement(ProjectDetail, { project: projects.find(project => project.id === id)!, section: 'overview', record: null, data, glyph: null, onSection: () => {}, onFollow: () => {} }));
+    const page = overview('crosslink');
+    const box = page.slice(page.indexOf('id="project-take-part"'), page.indexOf('id="project-recent"'));
+    expect(box).toContain('>Ways to take part</h2>');
+    for (const row of crosslinkTakePart(data.crosslinkRelease?.tag)) {
+      expect(box).toContain(`href="${row.href.replaceAll('&', '&amp;')}"`);
+      expect(box).toContain(`<strong>${row.title}</strong>`);
+      expect(box).toContain(row.detail);
+    }
+    // The forum is outside the portal; the other three stay in it.
+    expect(box.match(/target="_blank"/g)).toHaveLength(1);
+    // The small link it replaces is gone, so the guide is not offered twice.
+    expect(page).not.toContain('Test guide &amp; community tools');
+    for (const id of ['nsm', 'ironwood', 'zero']) expect(overview(id)).not.toContain('id="project-take-part"');
   });
 
   it('lists what changed in Crosslink as one dated feed on its Progress tab', () => {

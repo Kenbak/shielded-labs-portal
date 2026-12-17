@@ -75,6 +75,13 @@ describe('Crosslink participation guide', () => {
     expect(guide).toContain(`Sources checked ${sourcesChecked}`);
     expect(operateSteps).toHaveLength(3);
   });
+  it('opens on the path its address names, and on the testing checklist otherwise', () => {
+    expect(render('operate')).toContain('Prepare your finalizer.');
+    expect(render('operate')).not.toContain('Testing checklist');
+    expect(render('build')).toContain('Development resources');
+    for (const view of [null, 'anything-else']) expect(render(view)).toContain('Testing checklist');
+  });
+
   it('lists every community tool with its author and original contribution', () => {
     const tools = render('tools');
     expect(communityTools).toHaveLength(14);
