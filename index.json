@@ -3576,6 +3576,86 @@
     "digest": "c2e6bfd5cbc8fab4c7edbeb380abd9420eb1b1051e621434df526632f9db7d02"
   },
   {
+    "id": "pr-1587-zip-0223",
+    "number": 223,
+    "title": "Reduce Block Target Spacing from 25 to 20 Seconds",
+    "status": "Draft",
+    "statusDetail": null,
+    "category": "Consensus",
+    "owners": [
+      "Dev Ojha",
+      "Evan Forbes"
+    ],
+    "created": "2026-11-04",
+    "license": "MIT",
+    "discussionsTo": "https://forum.zcashcommunity.com/t/proposal-lower-zcash-block-target-spacing-from-25s-to-20s/59035",
+    "pullRequest": null,
+    "kind": "proposal",
+    "format": "md",
+    "source": "https://github.com/zcash/zips/blob/7d017b073a0378c7c671e55c7bd21ebc4b7e505f/zips/zip-0223.md",
+    "official": "https://github.com/zcash/zips/pull/1587",
+    "updatedAt": "2026-12-17T07:59:10Z",
+    "summary": "This proposal reduces block target spacing from 25 to 20 seconds in a network upgrade after NU7. It builds on ZIP 218 and lowers its per-block shielded action limits and global shielded budget by 20%, from 330 to 264 Orchard-protocol…",
+    "words": 2810,
+    "digest": "bf4423944586d684cc78468ba5ad474f6c2b43fae76887290b1cc9fdf3468a27",
+    "base": "zip-0223",
+    "pull": {
+      "number": 1587,
+      "title": "ZIP 223: add 4 MB propagation measurements",
+      "author": "evan-forbes",
+      "draft": true,
+      "url": "https://github.com/zcash/zips/pull/1587",
+      "headSha": "7d017b073a0378c7c671e55c7bd21ebc4b7e505f",
+      "createdAt": "2026-12-17T06:52:55Z",
+      "updatedAt": "2026-12-17T07:59:10Z",
+      "change": "update",
+      "file": "zip-0223.md",
+      "files": [
+        "zip-0223.md"
+      ]
+    }
+  },
+  {
+    "id": "pr-1586-draft-valargroup-shared-pq-authorization",
+    "number": null,
+    "title": "Shared Authorization for Post-Quantum Transparent Inputs",
+    "status": "Draft",
+    "statusDetail": null,
+    "category": "Consensus",
+    "owners": [
+      "Dev Ojha",
+      "Roman Akhtariev"
+    ],
+    "created": "2026-12-12",
+    "license": "MIT",
+    "discussionsTo": null,
+    "pullRequest": null,
+    "kind": "proposal",
+    "format": "md",
+    "source": "https://github.com/zcash/zips/blob/2a80de5a1d1fc067f4faae627612076bcee030a3/zips/draft-valargroup-shared-pq-authorization.md",
+    "official": "https://github.com/zcash/zips/pull/1586",
+    "updatedAt": "2026-12-17T08:49:47Z",
+    "summary": "This ZIP allows a v7 transaction to spend multiple post-quantum (PQ) transparent coins with one authorization. Spending ten coins received at the same single-key address requires one signature instead of ten, reducing the encoded input…",
+    "words": 5768,
+    "digest": "ca805c6381b74d53dfeab24ef6e3f593d84d5436af0ed87c53a8a00663224aec",
+    "base": null,
+    "pull": {
+      "number": 1586,
+      "title": "Draft ZIP: Shared Authorization for Post-Quantum Transparent Inputs",
+      "author": "p0mvn",
+      "draft": false,
+      "url": "https://github.com/zcash/zips/pull/1586",
+      "headSha": "2a80de5a1d1fc067f4faae627612076bcee030a3",
+      "createdAt": "2026-12-17T06:31:59Z",
+      "updatedAt": "2026-12-17T08:49:47Z",
+      "change": "new",
+      "file": "draft-valargroup-shared-pq-authorization.md",
+      "files": [
+        "draft-valargroup-shared-pq-authorization.md"
+      ]
+    }
+  },
+  {
     "id": "pr-1585-zip-0333",
     "number": 333,
     "title": "Post-Quantum Transparent Key and Address Derivation",
@@ -3671,12 +3751,12 @@
     "pullRequest": "https://github.com/zcash/zips/pull/1582",
     "kind": "proposal",
     "format": "md",
-    "source": "https://github.com/zcash/zips/blob/6ece93e323aea581dded4ac3ff1ebe91449632b7/zips/draft-dairaemma-close-sapling-orchard-note-creation.md",
+    "source": "https://github.com/zcash/zips/blob/8912da80a46b6fb408a22f9abae23c41e96cfd9d/zips/draft-dairaemma-close-sapling-orchard-note-creation.md",
     "official": "https://github.com/zcash/zips/pull/1582",
-    "updatedAt": "2026-12-17T03:50:11Z",
+    "updatedAt": "2026-12-17T12:34:50Z",
     "summary": "This proposal defines a consensus change that closes the Sapling pool and the Orchard pool to note creation. From a given block height, no transaction may contain a Sapling Output description, and every Orchard-pool Action must have…",
-    "words": 4998,
-    "digest": "2cb3467347a7c5a3a458e8af505abd44328547ba421dad9cd488b41a9dc5f156",
+    "words": 5386,
+    "digest": "915143c00434bb751facb6c304c69f2d03f41597068c0aca52dbb892bf473641",
     "base": null,
     "pull": {
       "number": 1582,
@@ -3684,9 +3764,9 @@
       "author": "daira",
       "draft": true,
       "url": "https://github.com/zcash/zips/pull/1582",
-      "headSha": "6ece93e323aea581dded4ac3ff1ebe91449632b7",
+      "headSha": "8912da80a46b6fb408a22f9abae23c41e96cfd9d",
       "createdAt": "2026-12-15T21:39:16Z",
-      "updatedAt": "2026-12-17T03:50:11Z",
+      "updatedAt": "2026-12-17T12:34:50Z",
       "change": "new",
       "file": "draft-dairaemma-close-sapling-orchard-note-creation.md",
       "files": [
@@ -5190,9 +5270,9 @@
     }
   },
   {
-    "id": "pr-1448-draft-valargroup-3-mb-block-size",
+    "id": "pr-1448-draft-valargroup-4-mb-block-size",
     "number": null,
-    "title": "Increase the Block Size Limit to 3 MB",
+    "title": "Increase the Block Size Limit to 4 MB",
     "status": "Draft",
     "statusDetail": null,
     "category": "Consensus",
@@ -5206,26 +5286,26 @@
     "pullRequest": null,
     "kind": "proposal",
     "format": "md",
-    "source": "https://github.com/zcash/zips/blob/e827219885452317c92d2e62aca53785eee2bbf4/zips/draft-valargroup-3-mb-block-size.md",
+    "source": "https://github.com/zcash/zips/blob/59d916ce289399dd23d4339ca29744f2d82b02a9/zips/draft-valargroup-4-mb-block-size.md",
     "official": "https://github.com/zcash/zips/pull/1448",
-    "updatedAt": "2026-12-15T21:06:30Z",
-    "summary": "This proposal increases the block size limit from 2,000,000 to 3,000,000 bytes (3 MB) in a network upgrade after NU7. It preserves ZIP 218’s shielded action limits and shared shielded budget. 4 It also preserves the 2,000,000-byte…",
-    "words": 1728,
-    "digest": "74b14eb8c5a83f46ccf516dc4e90e934444a968fe0163c49b65a5e4aef120443",
+    "updatedAt": "2026-12-17T07:59:09Z",
+    "summary": "This proposal increases the block size limit from 2,000,000 to 4,000,000 bytes (4 MB) in a network upgrade after NU7. It preserves the shielded action limits and shared shielded budget in force: ZIP 218’s at 25-second spacing, or ZIP 223’s…",
+    "words": 2696,
+    "digest": "4b5923aaa15d80c4584089b961f5dda65a34df2db2c41ee6115e4693a402dc45",
     "base": null,
     "pull": {
       "number": 1448,
-      "title": "Draft ZIP: Increase the block size limit to 3 MB",
+      "title": "Draft ZIP: Increase the block size limit to 4 MB",
       "author": "evan-forbes",
       "draft": false,
       "url": "https://github.com/zcash/zips/pull/1448",
-      "headSha": "e827219885452317c92d2e62aca53785eee2bbf4",
+      "headSha": "59d916ce289399dd23d4339ca29744f2d82b02a9",
       "createdAt": "2026-11-06T22:59:48Z",
-      "updatedAt": "2026-12-15T21:06:30Z",
+      "updatedAt": "2026-12-17T07:59:09Z",
       "change": "new",
-      "file": "draft-valargroup-3-mb-block-size.md",
+      "file": "draft-valargroup-4-mb-block-size.md",
       "files": [
-        "draft-valargroup-3-mb-block-size.md"
+        "draft-valargroup-4-mb-block-size.md"
       ]
     }
   },
