@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode, type Ref } from 'react';
 import { sources, type Project } from '@/lib/shielded-preview/content';
 import type { PortalData } from '@/lib/shielded-preview/types';
 import { projectGuides } from '@/lib/shielded-preview/project-guides';
@@ -12,6 +12,7 @@ import { projectHref, type ProjectSection } from '@/lib/shielded-preview/project
 import { crosslinkFeed, feedKinds, type FeedItem, type FeedKind } from '@/lib/shielded-preview/crosslink/feed';
 import { crosslinkStatus } from '@/lib/shielded-preview/crosslink/status';
 import { crosslinkTakePart } from '@/lib/shielded-preview/crosslink/take-part';
+import { crosslinkWhatItIs } from '@/lib/shielded-preview/crosslink/what-it-is';
 import { crosslinkElsewhere } from '@/lib/shielded-preview/crosslink/elsewhere';
 import { projectZips } from '@/lib/shielded-preview/project-summary';
 import { EditorialLink, ProjectDocument } from './editorial';
@@ -77,6 +78,14 @@ function FeedRows({ items, onFollow }: { items: FeedItem[]; onFollow: (href: str
   return <ul className={s.publicationRecords}>{items.map(item => <li key={item.id}><EditorialLink href={item.href} onFollow={onFollow}>
     <span><small>{item.kind} · <DateStamp date={item.date}/></small><strong>{item.title}</strong></span><Arrow external={!opensInPortal(item.href)}/>
   </EditorialLink></li>)}</ul>;
+}
+/** What Crosslink is, first thing on its page: three short parts in the portal's words, with the FAQ answer they sum up one press away. */
+function CrosslinkWhatItIs({ headingRef, onFollow }: { headingRef: Ref<HTMLHeadingElement>; onFollow: (href: string) => void }) {
+  const { source, parts } = crosslinkWhatItIs();
+  return <section className={`${s.card} ${s.whatItIs}`} id="project-what-it-is" aria-labelledby="project-what-it-is-heading">
+    <div className={s.sectionHeading}><h2 id="project-what-it-is-heading" ref={headingRef} tabIndex={-1}>What is Crosslink?</h2><EditorialLink source href={source} onFollow={onFollow} className={s.textLink}>Crosslink FAQ<Arrow external={!sourceOpensInPortal(source)}/></EditorialLink></div>
+    <dl>{parts.map(part => <div key={part.id}><dt>{part.label}</dt><dd>{part.text}</dd></div>)}</dl>
+  </section>;
 }
 /** How a reader can take part in the feature net, side by side, each way opening the page that explains it. */
 function CrosslinkTakePart({ release, onFollow }: { release: PortalData['crosslinkRelease']; onFollow: (href: string) => void }) {
@@ -229,11 +238,11 @@ export default function ProjectDetail({ project, section, record, data, glyph, o
     <div className={s.panel} key={active}>
       {active === 'overview' && <>
         {project.id === 'nsm' && <NsmBalance/>}
-        {project.id === 'crosslink' && <CrosslinkDoors value={door} onChange={setDoor}/>}
+        {project.id === 'crosslink' && <><CrosslinkWhatItIs headingRef={panelHeading} onFollow={onFollow}/><CrosslinkDoors value={door} onChange={setDoor}/></>}
         <div className={`${s.overviewGrid}${allResources.length < 2 ? ` ${s.compactReading}` : ''}${project.id === 'crosslink' ? ` ${s.doorsFirst}` : ''}`} id="project-overview">
           <section className={`${s.card} ${s.purpose}`} aria-labelledby="project-panel-heading">
             <div className={s.excerptHeading}>
-              <h2 id="project-panel-heading" ref={panelHeading} tabIndex={-1}>Stated purpose</h2><PositionSeal/>
+              <h2 id="project-panel-heading" ref={project.id === 'crosslink' ? undefined : panelHeading} tabIndex={-1}>Stated purpose</h2><PositionSeal/>
               <EditorialLink source href={excerpt.source} onFollow={onFollow} label={`Shielded Labs source for ${project.name}`} className={s.textLink}>Shielded Labs<Arrow external={!sourceOpensInPortal(excerpt.source)}/></EditorialLink>
             </div>
             <blockquote className={s.officialExcerpt} cite={excerpt.source}><p>“{excerpt.text}”</p></blockquote>

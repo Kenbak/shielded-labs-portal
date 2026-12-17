@@ -128,6 +128,22 @@
 .tags { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; margin: 19px 0 0; padding: 0; }
 .tags li { border: 1px solid #343434; border-radius: 5px; padding: 4px 8px; font-size: 12px; color: #bbb; }
 .progressGrid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(265px, 1fr); gap: 16px; align-items: start; }
+/* What the project is: three short parts side by side, split by the same hairlines as the ways to take part. */
+.whatItIs { margin-bottom: 16px; scroll-margin-top: 24px; }
+.whatItIs h2 { font-size: var(--title-card); }
+.whatItIs dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
+.whatItIs dl > div { min-width: 0; padding: 0 20px; border-left: 1px solid #303030; }
+.whatItIs dl > div:first-child { padding-left: 0; border-left: 0; }
+.whatItIs dl > div:last-child { padding-right: 0; }
+.whatItIs dt { font-family: var(--font-display); font-size: 16px; line-height: 1.5; font-weight: 500; }
+.whatItIs dd { margin: 4px 0 0; color: #c2c2c2; font-size: 15px; line-height: 1.6; text-wrap: pretty; }
+@container project (max-width: 780px) {
+  .whatItIs dl { grid-template-columns: minmax(0, 1fr); }
+  .whatItIs dl > div { padding: 12px 0; border-left: 0; }
+  .whatItIs dl > div + div { border-top: 1px solid #303030; }
+  .whatItIs dl > div:first-child { padding-top: 0; }
+  .whatItIs dl > div:last-child { padding-bottom: 0; }
+}
 /* The ways to take part: four doors in one row, split by the page's own hairlines. */
 .takePart { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; }
 .takePart li { min-width: 0; padding: 0 20px; border-left: 1px solid #303030; }

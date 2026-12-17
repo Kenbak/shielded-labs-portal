@@ -47,6 +47,7 @@ Deploy the application once using the normal checks and `railway up --ci`. Then 
 | Team | `team-profiles.ts`, `TEAM_REVIEWED` in `content.ts` | Only what each person's own records show |
 | Milestones | `milestones` and `MILESTONES_REVIEWED` in `content.ts` | Each entry cites its primary source; a network upgrade also points at its governance record |
 | Crosslink milestones and target window | `crosslink/roadmap.json` | The one place that holds them: the Milestones page, the project page and the shared data all read it |
+| What Crosslink is, on its project page | `crosslink/what-it-is.ts` | Three short parts in the portal's words. Its test holds the FAQ sentences each part sums up; when an import changes one, the test fails: read the new answer and revise that part |
 | Crosslink data shared with other sites | `crosslink/shared.json` | Written from the portal's own data, never by hand: `npm run export:crosslink`. Run it after an editorial import, a ZIP import or a change to the roadmap or the guide's release; a test fails until the file matches. Every link in it is a public source address |
 | Polls, elections and network upgrades | `governance-data/record.json` | Update `checkedAt`; an upgrade entry may carry its own `checkedAt` |
 | ZCG / Dev Fund calendar | `devFundPublished` in `governance-dev-fund.ts` | Fill questions and results only from what their authors publish |
