@@ -18,6 +18,12 @@ describe('Share previews', () => {
     expect(shareCard({ view: 'projects', project: 'crosslink' }).live).toBeUndefined();
   });
 
+  it('describes Crosslink in a link without jargon, as a proposal, and uncut', () => {
+    const { description } = shareCard({ view: 'projects', project: 'crosslink' });
+    expect(description).toMatch(/^A proposed Zcash upgrade/);
+    expect(description).not.toMatch(/BFT|consensus|…$/);
+  });
+
   it('shares a document inside a project under that project', () => {
     expect(shareCard({ view: 'projects', project: 'nsm', section: 'resources', record: 'nsm-guide' })).toMatchObject({ chip: 'NSM', title: 'Network Sustainability Mechanism', subtitle: 'Guide & FAQ' });
   });

@@ -7,6 +7,7 @@ import { crosslinkTakePart } from '@/lib/shielded-preview/crosslink/take-part';
 import { crosslinkStatus } from '@/lib/shielded-preview/crosslink/status';
 import { crosslinkElsewhere } from '@/lib/shielded-preview/crosslink/elsewhere';
 import { crosslinkFacts } from '@/lib/shielded-preview/crosslink/facts';
+import { crosslinkWhatItIs } from '@/lib/shielded-preview/crosslink/what-it-is';
 import { crosslinkRoadmap } from '@/lib/shielded-preview/crosslink/roadmap';
 import { debates, debateTopics } from '@/lib/shielded-preview/transparency/debates';
 import { debateDates } from '@/lib/shielded-preview/transparency/dates';
@@ -154,6 +155,23 @@ describe('Project development records', () => {
     const box = page.slice(page.indexOf('id="project-status"'), page.indexOf('id="project-zips"'));
     for (const phrase of ['Join', 'Help shape', 'coming soon', 'on track']) expect(box).not.toContain(phrase);
     for (const id of ['nsm', 'ironwood', 'zero']) expect(overview(id)).not.toContain('Where it stands');
+  });
+
+  it('says what Crosslink is before anything else on its overview', () => {
+    const render = (id: string, section = 'overview') => renderToStaticMarkup(createElement(ProjectDetail, { project: projects.find(project => project.id === id)!, section, record: null, data, glyph: null, onSection: () => {}, onFollow: () => {} }));
+    const page = render('crosslink');
+    const start = page.indexOf('id="project-what-it-is"');
+    const doors = page.indexOf('aria-label="Choose where to start"');
+    expect(start).toBeGreaterThan(page.indexOf('aria-label="Project sections"'));
+    expect(start).toBeLessThan(doors);
+    const box = page.slice(start, doors);
+    const brief = crosslinkWhatItIs();
+    expect(box).toContain('>What is Crosslink?</h2>');
+    for (const part of brief.parts) expect(box).toContain(`<dt>${part.label}</dt><dd>${part.text}</dd>`);
+    expect(box).toContain(sourceLink(brief.source));
+    // It belongs to the opening tab of Crosslink alone.
+    expect(render('crosslink', 'progress')).not.toContain('id="project-what-it-is"');
+    for (const id of ['nsm', 'ironwood', 'zero']) expect(render(id)).not.toContain('id="project-what-it-is"');
   });
 
   it('opens Crosslink through two doors, one for newcomers and one for protocol engineers', () => {
