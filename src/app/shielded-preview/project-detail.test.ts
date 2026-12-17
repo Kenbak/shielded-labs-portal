@@ -188,8 +188,24 @@ describe('Project development records', () => {
     for (const item of feed.slice(0, 10)) expect(shown).toContain(item.title.replaceAll('&', '&amp;'));
     expect(shown).not.toContain(feed[10].title.replaceAll('&', '&amp;'));
     expect(shown).toContain(`Show all ${feed.length}`);
-    expect(shown).toContain('href="https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v19"');
+    expect(shown).toContain('href="https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v21"');
     for (const id of ['nsm', 'ironwood', 'zero']) expect(progress(id)).not.toContain('id="project-updates"');
+  });
+
+  it('opens Crosslink with its newest dated changes instead of its last post', () => {
+    const overview = (id: string, release = data.crosslinkRelease) => renderToStaticMarkup(createElement(ProjectDetail, { project: projects.find(project => project.id === id)!, section: 'overview', record: null, data: { ...data, crosslinkRelease: release }, glyph: null, onSection: () => {}, onFollow: () => {} }));
+    const recent = (page: string) => page.slice(page.indexOf('id="project-recent"'), page.indexOf('id="project-status"'));
+    const feed = crosslinkFeed();
+    const page = overview('crosslink');
+    expect(page).not.toContain('Latest project update');
+    expect(recent(page)).toContain('>Recent developments</h2>');
+    expect(recent(page)).toContain('href="?view=projects&amp;project=crosslink&amp;section=progress"');
+    for (const item of feed.slice(0, 4)) expect(recent(page)).toContain(item.title.replaceAll('&', '&amp;'));
+    expect(recent(page)).not.toContain(feed[4].title.replaceAll('&', '&amp;'));
+    // A release newer than the timeline shows as soon as GitHub reports it.
+    const ahead = { tag: 'v99', publishedAt: '2027-01-05T10:00:00.000Z', url: 'https://github.com/ShieldedLabs/crosslink_monolith/releases/tag/v99', state: 'live' as const };
+    expect(recent(overview('crosslink', ahead))).toContain('v99 released');
+    expect(overview('epoch')).not.toContain('id="project-recent"');
   });
 
   it('shows the Crosslink debate inside the project page, from the Transparency record', () => {
