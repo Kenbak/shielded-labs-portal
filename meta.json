@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-18T12:54:38.349471+00:00",
+  "syncedAt": "2026-12-18T22:10:54.633359+00:00",
   "upstream": {
     "repository": "https://github.com/zcash/zips",
     "branch": "main",
@@ -16,9 +16,14 @@
   },
   "failures": [],
   "pulls": {
-    "listed": 101,
+    "listed": 103,
     "rendered": 105,
     "failures": [
+      {
+        "pull": 1590,
+        "file": "zip-0273.md",
+        "error": "Empty or unreadable source"
+      },
       {
         "pull": 986,
         "file": "draft-pacu-regtest-local-consensus-definition.md",
