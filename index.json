@@ -3576,6 +3576,46 @@
     "digest": "c1d64e1a20c2d729a35e7415e6383e0771008dd5944eeae32747d7b70b61fcf7"
   },
   {
+    "id": "pr-1604-zip-0321",
+    "number": 321,
+    "title": "Payment Request URIs",
+    "status": "Active",
+    "statusDetail": null,
+    "category": "Standards / Wallet",
+    "owners": [
+      "Kris Nuttycombe",
+      "Daira-Emma Hopwood"
+    ],
+    "created": "2020-08-28",
+    "license": "MIT",
+    "discussionsTo": "https://github.com/zcash/zips/issues/347",
+    "pullRequest": "https://github.com/zcash/zips/pull/395",
+    "kind": "proposal",
+    "format": "rst",
+    "source": "https://github.com/zcash/zips/blob/48177d458a92d4ea787d98c002195e6c69588dcc/zips/zip-0321.rst",
+    "official": "https://github.com/zcash/zips/pull/1604",
+    "updatedAt": "2026-12-19T10:38:20Z",
+    "summary": "This ZIP proposes a standard format for payment request URIs. Wallets that recognize this format enable users to construct transactions simply by clicking links on webpages or scanning QR codes.",
+    "words": 2367,
+    "digest": "418ef01431711ded2c588e3bdf3740138580600f9d707864d2049ea60d983d15",
+    "base": "zip-0321",
+    "pull": {
+      "number": 1604,
+      "title": "ZIP 321: fix the second req-asset value in the multi-asset example",
+      "author": "waynescript1-ctrl",
+      "draft": false,
+      "url": "https://github.com/zcash/zips/pull/1604",
+      "headSha": "48177d458a92d4ea787d98c002195e6c69588dcc",
+      "createdAt": "2026-12-19T10:38:20Z",
+      "updatedAt": "2026-12-19T10:38:20Z",
+      "change": "update",
+      "file": "zip-0321.rst",
+      "files": [
+        "zip-0321.rst"
+      ]
+    }
+  },
+  {
     "id": "pr-1597-zip-0315",
     "number": 315,
     "title": "Best Practices for Wallet Implementations",
@@ -4843,7 +4883,7 @@
     "format": "md",
     "source": "https://github.com/zcash/zips/blob/4be50a60d6cc2a60e3f9d07f91fd113f8d9a0cb6/zips/draft-ford-lightwallet-pq-transparent.md",
     "official": "https://github.com/zcash/zips/pull/1530",
-    "updatedAt": "2026-12-18T18:03:25Z",
+    "updatedAt": "2026-12-19T12:06:35Z",
     "summary": "This ZIP specifies additive extensions to lightwallet-protocol 7 for the post-quantum (PQ) transparent inputs and outputs defined in ZIP 273 5 and the explicit v7 transaction fees defined in ZIP 248 4 and ZIP 2002 8.",
     "words": 4166,
     "digest": "6bcb55282fe3cfcc6d7a6f03bd265c99e7a32b3503b720e7b69dc44778f7b1e4",
@@ -4856,7 +4896,7 @@
       "url": "https://github.com/zcash/zips/pull/1530",
       "headSha": "4be50a60d6cc2a60e3f9d07f91fd113f8d9a0cb6",
       "createdAt": "2026-12-09T19:15:42Z",
-      "updatedAt": "2026-12-18T18:03:25Z",
+      "updatedAt": "2026-12-19T12:06:35Z",
       "change": "new",
       "file": "draft-ford-lightwallet-pq-transparent.md",
       "files": [

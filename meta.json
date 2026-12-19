@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-19T05:21:52.717755+00:00",
+  "syncedAt": "2026-12-19T12:21:32.751995+00:00",
   "upstream": {
     "repository": "https://github.com/zcash/zips",
     "branch": "main",
@@ -7,17 +7,17 @@
     "committedAt": "2026-12-18T00:22:58Z"
   },
   "counts": {
-    "documents": 256,
+    "documents": 257,
     "zips": 138,
     "drafts": 9,
     "guides": 3,
-    "proposals": 106,
+    "proposals": 107,
     "images": 15
   },
   "failures": [],
   "pulls": {
-    "listed": 103,
-    "rendered": 106,
+    "listed": 104,
+    "rendered": 107,
     "failures": [
       {
         "pull": 986,
