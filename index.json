@@ -3291,6 +3291,30 @@
     "digest": "299ab97ad42048a4394a753015b1720eee5c3097a422d9592309869ec1c2d11b"
   },
   {
+    "id": "draft-alchemydc-emergency-shielded-pool-freeze",
+    "number": null,
+    "title": "Emergency Freeze of Shielded Pools",
+    "status": "Draft",
+    "statusDetail": null,
+    "category": "Consensus / Wallet",
+    "owners": [
+      "DC",
+      "{Zakura owner}"
+    ],
+    "created": "2026-12-10",
+    "license": "MIT",
+    "discussionsTo": "https://github.com/zcash/zips/issues/1539",
+    "pullRequest": "https://github.com/zcash/zips/pull/1540",
+    "kind": "draft",
+    "format": "md",
+    "source": "https://github.com/zcash/zips/blob/main/zips/draft-alchemydc-emergency-shielded-pool-freeze.md",
+    "official": "https://zips.z.cash/draft-alchemydc-emergency-shielded-pool-freeze",
+    "updatedAt": "2026-12-19T16:35:32Z",
+    "summary": "This proposal defines a mechanism to activate consensus changes as soft forks, and uses it to define a soft fork that would freeze one or more shielded pools. This soft fork is held in reserve; no restriction height is defined in this ZIP,…",
+    "words": 6677,
+    "digest": "6e94c9d75893cf7ba4bd0833cc9872885b37c00638d1aaf1c157effb0909fa81"
+  },
+  {
     "id": "draft-arya-dairaemma-disable-addition-of-transparent-chain-value",
     "number": null,
     "title": "Disabling Addition of New Value to the Transparent Chain Value Pool",
@@ -3574,6 +3598,45 @@
     "summary": "{Edit this to reflect the key words that are actually used.} The key words “MUST”, “REQUIRED”, “MUST NOT”, “SHOULD”, and “MAY” in this document are to be interpreted as described in BCP 14 1 when, and only when, they appear in all capitals.",
     "words": 166,
     "digest": "c1d64e1a20c2d729a35e7415e6383e0771008dd5944eeae32747d7b70b61fcf7"
+  },
+  {
+    "id": "pr-1606-zip-0374",
+    "number": 374,
+    "title": "Partially Created Zcash Transaction Format",
+    "status": "Draft",
+    "statusDetail": "[Revision 0] Draft",
+    "category": "Standards / Wallet",
+    "owners": [
+      "Jack Grigg"
+    ],
+    "created": "2024-12-09",
+    "license": "MIT (and BSD-2-Clause for paragraphs from BIP 174 and BIP 370)",
+    "discussionsTo": "https://github.com/zcash/zips/issues/693",
+    "pullRequest": "https://github.com/zcash/zips/pull/1063",
+    "kind": "proposal",
+    "format": "md",
+    "source": "https://github.com/zcash/zips/blob/8c81ae0d351c1002a0b7412781d024a915a4ae45/zips/zip-0374.md",
+    "official": "https://github.com/zcash/zips/pull/1606",
+    "updatedAt": "2026-12-20T00:15:19Z",
+    "summary": "This ZIP proposes a binary format for transactions that are in the process of being created: it carries the information necessary for each participant in the process — constructing inputs and outputs, computing zero-knowledge proofs,…",
+    "words": 21826,
+    "digest": "049fd7de25f89fc8d2aa1f771f14a6c434bfb5d340864522587cd430b31cc230",
+    "base": "zip-0374",
+    "pull": {
+      "number": 1606,
+      "title": "ZIP 374: Specify the deployed PCZT v2 Orchard and Ironwood action encoding",
+      "author": "danielgorgonha",
+      "draft": false,
+      "url": "https://github.com/zcash/zips/pull/1606",
+      "headSha": "8c81ae0d351c1002a0b7412781d024a915a4ae45",
+      "createdAt": "2026-12-20T00:15:19Z",
+      "updatedAt": "2026-12-20T00:15:19Z",
+      "change": "update",
+      "file": "zip-0374.md",
+      "files": [
+        "zip-0374.md"
+      ]
+    }
   },
   {
     "id": "pr-1605-draft-valargroup-ironwood-opaque-action-payloads",
@@ -4720,7 +4783,7 @@
     "format": "md",
     "source": "https://github.com/zcash/zips/blob/bc30e2457dc40e3ea019defa985ffd0d87b9aa64/zips/draft-dairaemma-close-note-creation.md",
     "official": "https://github.com/zcash/zips/pull/1582",
-    "updatedAt": "2026-12-19T18:41:41Z",
+    "updatedAt": "2026-12-20T04:47:01Z",
     "summary": "This document defines consensus rules that can be used to close a shielded pool to note creation. The block height from which such a closure is enforced can be defined independently for each of the Sapling pool, the Orchard pool, and the…",
     "words": 6223,
     "digest": "9602606fd5ff00c51fb02b1310345a80eb27e612fbfc28c4aa398e3364872dca",
@@ -4733,7 +4796,7 @@
       "url": "https://github.com/zcash/zips/pull/1582",
       "headSha": "bc30e2457dc40e3ea019defa985ffd0d87b9aa64",
       "createdAt": "2026-12-15T21:39:16Z",
-      "updatedAt": "2026-12-19T18:41:41Z",
+      "updatedAt": "2026-12-20T04:47:01Z",
       "change": "new",
       "file": "draft-dairaemma-close-note-creation.md",
       "files": [
@@ -4862,46 +4925,6 @@
       "file": "zip-0320.rst",
       "files": [
         "zip-0320.rst"
-      ]
-    }
-  },
-  {
-    "id": "pr-1540-draft-alchemydc-emergency-shielded-pool-freeze",
-    "number": null,
-    "title": "Emergency Freeze of Shielded Pools",
-    "status": "Draft",
-    "statusDetail": null,
-    "category": "Consensus / Wallet",
-    "owners": [
-      "DC",
-      "{Zakura owner}"
-    ],
-    "created": "2026-12-10",
-    "license": "MIT",
-    "discussionsTo": "https://github.com/zcash/zips/issues/1539",
-    "pullRequest": "https://github.com/zcash/zips/pull/1540",
-    "kind": "proposal",
-    "format": "md",
-    "source": "https://github.com/zcash/zips/blob/75696d5e8198d0deb534e95d628f5dd6415920f6/zips/draft-alchemydc-emergency-shielded-pool-freeze.md",
-    "official": "https://github.com/zcash/zips/pull/1540",
-    "updatedAt": "2026-12-19T16:35:44Z",
-    "summary": "This proposal defines a mechanism to activate consensus changes as soft forks, and uses it to define a soft fork that would freeze one or more shielded pools. This soft fork is held in reserve; no restriction height is defined in this ZIP,…",
-    "words": 6677,
-    "digest": "6e94c9d75893cf7ba4bd0833cc9872885b37c00638d1aaf1c157effb0909fa81",
-    "base": null,
-    "pull": {
-      "number": 1540,
-      "title": "Add draft ZIP: Emergency Freeze of Shielded Pools",
-      "author": "alchemydc",
-      "draft": true,
-      "url": "https://github.com/zcash/zips/pull/1540",
-      "headSha": "75696d5e8198d0deb534e95d628f5dd6415920f6",
-      "createdAt": "2026-12-10T00:40:49Z",
-      "updatedAt": "2026-12-19T16:35:44Z",
-      "change": "new",
-      "file": "draft-alchemydc-emergency-shielded-pool-freeze.md",
-      "files": [
-        "draft-alchemydc-emergency-shielded-pool-freeze.md"
       ]
     }
   },
@@ -7972,96 +7995,6 @@
       "files": [
         "zip-tbd1.md",
         "zip-tbd2.md"
-      ]
-    }
-  },
-  {
-    "id": "pr-895-zip-0000",
-    "number": 0,
-    "title": "ZIP Process",
-    "status": "Active",
-    "statusDetail": null,
-    "category": "Process",
-    "owners": [
-      "Jack Grigg",
-      "Mark Henderson",
-      "Daira-Emma Hopwood",
-      "Arya",
-      "Marek",
-      "Kris Nuttycombe",
-      "Sam H. Smith",
-      "Sean Bowe",
-      "Tal Derei",
-      "Dev Ojha"
-    ],
-    "created": "2019-02-16",
-    "license": "BSD-2-Clause",
-    "discussionsTo": null,
-    "pullRequest": null,
-    "kind": "proposal",
-    "format": "rst",
-    "source": "https://github.com/zcash/zips/blob/1aabd3c1fb5bf5b2464569723f2d25e7b5d6e040/zips/zip-0000.rst",
-    "official": "https://github.com/zcash/zips/pull/895",
-    "updatedAt": "2026-12-10T14:11:24Z",
-    "summary": "A Zcash Improvement Proposal (ZIP) is a design document providing information to the Zcash community, or describing a new feature for Zcash or its processes or environment. The ZIP should provide a concise technical specification of the…",
-    "words": 6371,
-    "digest": "678b75eb27dbd1bc534d69c61845dcbcc648f22b678232c2722fe3ebf772b824",
-    "base": "zip-0000",
-    "pull": {
-      "number": 895,
-      "title": "[ZIP 312] Specify key generation, change randomizer handling",
-      "author": "conradoplg",
-      "draft": true,
-      "url": "https://github.com/zcash/zips/pull/895",
-      "headSha": "1aabd3c1fb5bf5b2464569723f2d25e7b5d6e040",
-      "createdAt": "2024-08-13T22:52:46Z",
-      "updatedAt": "2026-12-10T14:11:24Z",
-      "change": "update",
-      "file": "zip-0000.rst",
-      "files": [
-        "zip-0000.rst",
-        "zip-0312.rst"
-      ]
-    }
-  },
-  {
-    "id": "pr-895-zip-0312",
-    "number": 312,
-    "title": "FROST for Spend Authorization Multisignatures",
-    "status": "Draft",
-    "statusDetail": null,
-    "category": "Wallet",
-    "owners": [
-      "Conrado Gouvea",
-      "Daira-Emma Hopwood"
-    ],
-    "created": "2022-08-01",
-    "license": "MIT",
-    "discussionsTo": "https://github.com/zcash/zips/issues/382",
-    "pullRequest": "https://github.com/zcash/zips/pull/662",
-    "kind": "proposal",
-    "format": "rst",
-    "source": "https://github.com/zcash/zips/blob/1aabd3c1fb5bf5b2464569723f2d25e7b5d6e040/zips/zip-0312.rst",
-    "official": "https://github.com/zcash/zips/pull/895",
-    "updatedAt": "2026-12-10T14:11:24Z",
-    "summary": "This proposal adapts FROST 3, a threshold signature scheme, to make it support key re-randomization as described in 15. This is a requirement in order for it to be used to implement unlinkable spend authorization signatures in the Orchard…",
-    "words": 4967,
-    "digest": "434f2247f92b678ca70e5ad9fe6839bd67aa45df98b4f66d9fd8aa1a9213345e",
-    "base": "zip-0312",
-    "pull": {
-      "number": 895,
-      "title": "[ZIP 312] Specify key generation, change randomizer handling",
-      "author": "conradoplg",
-      "draft": true,
-      "url": "https://github.com/zcash/zips/pull/895",
-      "headSha": "1aabd3c1fb5bf5b2464569723f2d25e7b5d6e040",
-      "createdAt": "2024-08-13T22:52:46Z",
-      "updatedAt": "2026-12-10T14:11:24Z",
-      "change": "update",
-      "file": "zip-0312.rst",
-      "files": [
-        "zip-0000.rst",
-        "zip-0312.rst"
       ]
     }
   },
