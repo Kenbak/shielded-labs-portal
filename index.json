@@ -4783,7 +4783,7 @@
     "format": "md",
     "source": "https://github.com/zcash/zips/blob/bc30e2457dc40e3ea019defa985ffd0d87b9aa64/zips/draft-dairaemma-close-note-creation.md",
     "official": "https://github.com/zcash/zips/pull/1582",
-    "updatedAt": "2026-12-20T04:47:01Z",
+    "updatedAt": "2026-12-20T09:27:05Z",
     "summary": "This document defines consensus rules that can be used to close a shielded pool to note creation. The block height from which such a closure is enforced can be defined independently for each of the Sapling pool, the Orchard pool, and the…",
     "words": 6223,
     "digest": "9602606fd5ff00c51fb02b1310345a80eb27e612fbfc28c4aa398e3364872dca",
@@ -4796,7 +4796,7 @@
       "url": "https://github.com/zcash/zips/pull/1582",
       "headSha": "bc30e2457dc40e3ea019defa985ffd0d87b9aa64",
       "createdAt": "2026-12-15T21:39:16Z",
-      "updatedAt": "2026-12-20T04:47:01Z",
+      "updatedAt": "2026-12-20T09:27:05Z",
       "change": "new",
       "file": "draft-dairaemma-close-note-creation.md",
       "files": [
